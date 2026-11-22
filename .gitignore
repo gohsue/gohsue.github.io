@@ -39,3 +39,6 @@ node_modules
 # only apps should have lockfiles
 npm-shrinkwrap.json
 yarn.lock
+
+# G1 금칙어 패턴 — 공개 저장소에 목록 자체를 두지 않는다 (정본: archive-work)
+internal/scripts/sensitive-patterns.json

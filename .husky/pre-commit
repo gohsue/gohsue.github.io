@@ -1,4 +1,13 @@
 #!/bin/sh
-. "$(dirname "$0")/_/husky.sh"
+[ -f "$(dirname "$0")/_/husky.sh" ] && . "$(dirname "$0")/_/husky.sh"
 
-npm run lint:staged
+if [ -d node_modules ]; then
+  npm run lint:staged
+else
+  # 의존성 미설치 환경에서도 G1 금칙어 스캔만은 돌린다.
+  # 사내 자산 노출을 막는 안전망이라 npm install 여부에 의존해선 안 된다.
+  staged=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '^content/.*\.md$')
+  if [ -n "$staged" ]; then
+    echo "$staged" | tr '\n' '\0' | xargs -0 node internal/scripts/scan-sensitive.js || exit 1
+  fi
+fi

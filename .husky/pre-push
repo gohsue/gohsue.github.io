@@ -1,4 +1,9 @@
 #!/bin/sh
-. "$(dirname "$0")/_/husky.sh"
+[ -f "$(dirname "$0")/_/husky.sh" ] && . "$(dirname "$0")/_/husky.sh"
 
-npm run test
+if [ -d node_modules ]; then
+  npm run test
+fi
+
+# 푸시 직전 G1 전체 스캔 — 공개 레포라 커밋 단위 검사만으로는 부족하다 (스펙 §2.7).
+node internal/scripts/scan-sensitive.js || exit 1

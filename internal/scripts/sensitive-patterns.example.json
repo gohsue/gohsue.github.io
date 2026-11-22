@@ -1,0 +1,20 @@
+{
+  "_comment": [
+    "G1 금칙어 패턴. 실제 파일(sensitive-patterns.json)은 gitignore 대상이다.",
+    "이 저장소는 공개돼 있어, 금칙어 목록을 커밋하면 목록 자체가 숨기려던 것을",
+    "한곳에 모아 공개하는 꼴이 된다. 흩어진 조각보다 정리된 목록이 더 위험하다.",
+    "",
+    "정본은 비공개 저장소(archive-work/g1-sensitive-patterns.json)에 둔다.",
+    "설치: cp <archive-work>/g1-sensitive-patterns.json internal/scripts/sensitive-patterns.json"
+  ],
+  "allowed": [
+    "https?://docs\\.example\\.com/[^\\s)\\]\"'`]*"
+  ],
+  "leak": [
+    { "re": "internal\\.example\\.com", "flags": "gi", "hint": "사내 도메인 — www.sample.com" },
+    { "re": "/Users/someone\\b", "flags": "g", "hint": "로컬 파일 경로 — 이미지면 크롭/모자이크" }
+  ],
+  "tone": [
+    { "re": "ACME", "flags": "g", "hint": "무기명 — 일반화" }
+  ]
+}

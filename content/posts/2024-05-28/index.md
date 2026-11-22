@@ -144,7 +144,7 @@ return (
   <div>
     <Title order={1}>{t("title")}</Title>
     <Text size="md" color="gray.9" weight={500}>
-      인프런 계정으로 로그인할 수 있어요.
+      서비스 계정으로 로그인할 수 있어요.
     </Text>
     <LocaleLink href="/signin">Link Test</LocaleLink>
     // ...
