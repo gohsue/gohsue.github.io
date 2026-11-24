@@ -1,6 +1,6 @@
 ---
 title: /_next/data 의 호스트를 바꾸고 싶어요
-date: "2026-11-23"
+date: "2024-07-23"
 template: "post"
 draft: true
 slug: "/posts/next-data-host"
@@ -14,8 +14,6 @@ tags:
 description: "Next.js SSG가 만들어내는 _next/data JSON의 호스트를 CDN으로 바꾸려다, 바꿀 수 없다는 걸 알게 된 기록"
 socialImage: "media/build-output-json.png"
 ---
-
-> 2024년 7월, 현업에서 작업한 기록이다.
 
 ## 시작하기 전에
 
