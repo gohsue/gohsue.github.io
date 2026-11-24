@@ -59,6 +59,73 @@
     img {
       max-width: 100%;
     }
+
+    // 표는 본문(640px)보다 넓게. 빌드 로그 같은 스크린샷을 칸에 나눠 담으면
+    // 본문 폭에서는 알아볼 수 없을 만큼 작아진다.
+    // 다만 컨테이너 끝(945px)까지 가면 본문과 따로 노니 여백의 절반만 먹는다.
+    table {
+      border: 1px solid var(--color-table-border);
+      border-collapse: separate;
+      border-radius: 8px;
+      border-spacing: 0;
+      font-size: 0.9375em;
+      max-width: $layout-post-table-width;
+      // auto 레이아웃에서는 셀 안 이미지의 고유 너비가 표의 최소 너비를 결정해버려,
+      // max-width 를 줘도 좁은 화면에서 표가 뷰포트를 넘어 잘린다.
+      // fixed 는 칸 너비를 표 너비에서 먼저 정하므로 그 고리가 끊긴다.
+      table-layout: fixed;
+      width: 100%;
+      @include margin-bottom(1);
+
+      th,
+      td {
+        border-bottom: 1px solid var(--color-table-border);
+        border-right: 1px solid var(--color-table-border);
+        max-width: none;
+        text-align: left;
+        vertical-align: top;
+        word-break: break-word;
+        @include padding(0.4, 0.6);
+      }
+
+      thead th {
+        background-color: var(--color-table-header-background);
+        font-weight: 600;
+      }
+
+      th:last-child,
+      td:last-child {
+        border-right: 0;
+      }
+
+      tr:last-child td {
+        border-bottom: 0;
+      }
+
+      // border-collapse: separate 에서는 overflow 로 모서리가 잘리지 않아
+      // 모서리 칸에 직접 radius 를 준다.
+      thead tr:first-child th:first-child {
+        border-top-left-radius: 7px;
+      }
+
+      thead tr:first-child th:last-child {
+        border-top-right-radius: 7px;
+      }
+
+      tbody tr:last-child td:first-child {
+        border-bottom-left-radius: 7px;
+      }
+
+      tbody tr:last-child td:last-child {
+        border-bottom-right-radius: 7px;
+      }
+
+      // gatsby-remark-images 가 붙이는 클래스. CSS 모듈이 해시하지 않도록 :global 로 감싼다.
+      // 래퍼에 인라인 max-width 가 들어있어 !important 가 필요하다.
+      :global(.gatsby-resp-image-wrapper) {
+        max-width: 100% !important;
+      }
+    }
   }
 }
 

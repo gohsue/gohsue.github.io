@@ -32,8 +32,12 @@ code[class*=language-text], pre[class*=language-text] {
   color: var(--color-primary);
 }
 
+/* prism 은 인라인 코드에도 white-space: pre 를 건다.
+   긴 코드가 줄바꿈되지 않아 좁은 화면에서 문서 전체 폭을 밀어내므로 풀어준다. */
 :not(pre) > code[class*=language-] {
+  overflow-wrap: break-word;
   padding: 0.1em 0.3em;
+  white-space: pre-wrap;
 }
 
 /* Custom BlockQuotes */

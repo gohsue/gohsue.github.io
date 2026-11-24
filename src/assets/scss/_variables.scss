@@ -8,6 +8,12 @@ $color-white: hsl(0, 0%, 100%);
 $color-white-cloud: hsl(240, 1%, 97%);
 $color-gray: hsl(220, 17%, 57%);
 $color-blue: hsl(220, 100%, 68%);
+
+// 표 — 본문을 가리지 않을 만큼 옅게, 그러나 경계는 분명하게
+$color-table-border-light: hsl(220, 17%, 88%);
+$color-table-header-bg-light: hsl(220, 17%, 97%);
+$color-table-border-dark: hsl(220, 17%, 28%);
+$color-table-header-bg-dark: hsl(220, 17%, 15%);
 $color-orange: hsl(31, 92%, 62%);
 
 $typographic-root-font-size: 100;
@@ -22,6 +28,13 @@ $button-border-radius: 20px;
 
 $layout-post-single-width: 945px;
 $layout-post-width: $layout-post-single-width - 305px;
+
+// 본문(640px)과 컨테이너(945px) 사이 좌우 여백
+$layout-post-side-margin: math.div($layout-post-single-width - $layout-post-width, 2);
+
+// 표는 본문보다 넓되 컨테이너 끝까지 가지는 않는다.
+// 좌우 여백의 절반만 먹고 들어가야 본문과 따로 놀지 않는다. → 792.5px
+$layout-post-table-width: $layout-post-width + $layout-post-side-margin;
 
 $layout-width: 1070px;
 $layout-breakpoint-sm: 685px;
