@@ -13,6 +13,9 @@
   font-feature-settings: "ss01";
 }
 
+/* 이미지 바로 뒤에 오는 기울임을 캡션으로 쓴다.
+   GIF 는 gatsby-remark-images 가 처리하지 않아 래퍼 없이 img 로 나오므로 함께 받는다. */
+img + em,
 .gatsby-resp-image-wrapper + em {
   color: $color-gray;
   display: block;
