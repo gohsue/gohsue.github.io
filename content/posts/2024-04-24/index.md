@@ -1,16 +1,16 @@
 ---
-title: Next.js 정적 파일 빌드 & 앱쉘(module federation GNB) 함께 쓰기
+title: 정적 파일에는 process.env가 없을 줄 알았다
 date: "2024-04-24"
 template: "post"
 draft: true
-slug: "/posts/nextjs-static-export-with-app-shell"
+slug: "/posts/static-export-process-env"
 category: "ARTICLE"
 tags:
   - "Next.js"
   - "Static"
   - "환경변수"
   - "Troubleshooting"
-description: "정적 파일에는 서버가 없는데 process.env.NODE_ENV를 믿고 분기했다가, module federation으로 가져온 로그인 모달이 운영 환경변수를 바라본 이야기"
+description: "Static Exports로 배포한 페이지에서 소셜 로그인이 계속 운영 환경변수를 바라봤다. 빌드 시점에 process.env.NODE_ENV가 production으로 박제돼 있었기 때문이다"
 socialImage: "media/build-time-env.png"
 ---
 
