@@ -16,13 +16,13 @@
  *   - 줄에 `g1-allow` 가 있으면 그 줄은 건너뛴다
  */
 
-const fs = require('fs');
-const path = require('path');
+const fs = require("fs");
+const path = require("path");
 
-const ROOT = path.resolve(__dirname, '..', '..');
-const CONTENT_DIR = path.join(ROOT, 'content');
+const ROOT = path.resolve(__dirname, "..", "..");
+const CONTENT_DIR = path.join(ROOT, "content");
 
-const PATTERNS_FILE = path.join(__dirname, 'sensitive-patterns.json');
+const PATTERNS_FILE = path.join(__dirname, "sensitive-patterns.json");
 
 /**
  * 패턴은 이 저장소에 두지 않는다.
@@ -36,19 +36,26 @@ const PATTERNS_FILE = path.join(__dirname, 'sensitive-patterns.json');
  */
 function loadPatterns() {
   if (!fs.existsSync(PATTERNS_FILE)) {
-    console.error('\nG1 패턴 파일이 없습니다: internal/scripts/sensitive-patterns.json');
-    console.error('비공개 저장소에서 복사하세요:');
-    console.error('  cp <archive-work>/g1-sensitive-patterns.json internal/scripts/sensitive-patterns.json');
-    console.error('형식은 sensitive-patterns.example.json 참고.\n');
+    console.error(
+      "\nG1 패턴 파일이 없습니다: internal/scripts/sensitive-patterns.json",
+    );
+    console.error("비공개 저장소에서 복사하세요:");
+    console.error(
+      "  cp <archive-work>/g1-sensitive-patterns.json internal/scripts/sensitive-patterns.json",
+    );
+    console.error("형식은 sensitive-patterns.example.json 참고.\n");
     process.exit(1);
   }
 
-  const raw = JSON.parse(fs.readFileSync(PATTERNS_FILE, 'utf8'));
+  const raw = JSON.parse(fs.readFileSync(PATTERNS_FILE, "utf8"));
   const compile = (list) =>
-    (list || []).map(({ re, flags, hint }) => ({ re: new RegExp(re, flags || 'g'), hint }));
+    (list || []).map(({ re, flags, hint }) => ({
+      re: new RegExp(re, flags || "g"),
+      hint,
+    }));
 
   return {
-    allowed: (raw.allowed || []).map((re) => new RegExp(re, 'gi')),
+    allowed: (raw.allowed || []).map((re) => new RegExp(re, "gi")),
     leak: compile(raw.leak),
     tone: compile(raw.tone),
   };
@@ -65,7 +72,7 @@ function collectFiles(args) {
   if (args.length > 0) {
     return args
       .map((f) => path.resolve(ROOT, f))
-      .filter((f) => f.endsWith('.md') && fs.existsSync(f));
+      .filter((f) => f.endsWith(".md") && fs.existsSync(f));
   }
   if (!fs.existsSync(CONTENT_DIR)) return [];
 
@@ -74,7 +81,7 @@ function collectFiles(args) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const full = path.join(dir, entry.name);
       if (entry.isDirectory()) walk(full);
-      else if (entry.name.endsWith('.md')) out.push(full);
+      else if (entry.name.endsWith(".md")) out.push(full);
     }
   };
   walk(CONTENT_DIR);
@@ -85,31 +92,43 @@ function collectFiles(args) {
 function maskAllowed(line) {
   let masked = line;
   for (const re of ALLOWED) {
-    masked = masked.replace(re, (m) => ' '.repeat(m.length));
+    masked = masked.replace(re, (m) => " ".repeat(m.length));
   }
   return masked;
 }
 
 function scanFile(file) {
   const findings = [];
-  const lines = fs.readFileSync(file, 'utf8').split('\n');
+  const lines = fs.readFileSync(file, "utf8").split("\n");
 
   lines.forEach((raw, i) => {
-    if (raw.includes('g1-allow')) return;
+    if (raw.includes("g1-allow")) return;
 
     let line = maskAllowed(raw);
 
     // LEAK 먼저 검사하고 매치 구간을 지워, TONE 패턴과 중복 보고되지 않게 한다.
     for (const { re, hint } of LEAK) {
       line = line.replace(new RegExp(re.source, re.flags), (m, offset) => {
-        findings.push({ line: i + 1, col: offset + 1, match: m, hint, tier: 'LEAK' });
-        return ' '.repeat(m.length);
+        findings.push({
+          line: i + 1,
+          col: offset + 1,
+          match: m,
+          hint,
+          tier: "LEAK",
+        });
+        return " ".repeat(m.length);
       });
     }
     for (const { re, hint } of TONE) {
       line = line.replace(new RegExp(re.source, re.flags), (m, offset) => {
-        findings.push({ line: i + 1, col: offset + 1, match: m, hint, tier: 'TONE' });
-        return ' '.repeat(m.length);
+        findings.push({
+          line: i + 1,
+          col: offset + 1,
+          match: m,
+          hint,
+          tier: "TONE",
+        });
+        return " ".repeat(m.length);
       });
     }
   });
@@ -131,25 +150,25 @@ function main() {
   let leaks = 0;
   let tones = 0;
 
-  console.error('\nG1 금칙어 스캔 실패\n');
+  console.error("\nG1 금칙어 스캔 실패\n");
   for (const { file, findings } of results) {
     console.error(path.relative(ROOT, file));
     for (const f of findings) {
-      if (f.tier === 'LEAK') leaks++;
+      if (f.tier === "LEAK") leaks++;
       else tones++;
       const loc = `${f.line}:${f.col}`.padEnd(9);
       console.error(`  ${loc} [${f.tier}] ${f.match}  → ${f.hint}`);
     }
-    console.error('');
+    console.error("");
   }
 
   console.error(`LEAK ${leaks}건 · TONE ${tones}건`);
   if (leaks > 0) {
     console.error(
-      'LEAK 은 회사가 공개한 적 없는 자산입니다. 이미 푸시됐다면 커밋 히스토리 재작성을 검토하세요 (스펙 §2.7).',
+      "LEAK 은 회사가 공개한 적 없는 자산입니다. 이미 푸시됐다면 커밋 히스토리 재작성을 검토하세요 (스펙 §2.7).",
     );
   }
-  console.error('의도한 노출이면 해당 줄에 `g1-allow` 주석을 남기세요.\n');
+  console.error("의도한 노출이면 해당 줄에 `g1-allow` 주석을 남기세요.\n");
   return 1;
 }
 

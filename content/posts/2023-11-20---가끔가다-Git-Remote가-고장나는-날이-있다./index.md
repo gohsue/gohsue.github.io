@@ -10,7 +10,7 @@ tags:
   - "Tip"
 description: "fatal: 'origin/dev' does not appear to be a git repository
 fatal: Could not read from remote repository. 에러를 만났을 때"
-socialImage: "./media/git-kraken.jpg"
+socialImage: "./media/git-kraken.png"
 ---
 
 예전부터 GitKraken을 애용하고 있다.   

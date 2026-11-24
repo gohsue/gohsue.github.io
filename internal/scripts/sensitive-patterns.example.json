@@ -7,14 +7,18 @@
     "정본은 비공개 저장소(archive-work/g1-sensitive-patterns.json)에 둔다.",
     "설치: cp <archive-work>/g1-sensitive-patterns.json internal/scripts/sensitive-patterns.json"
   ],
-  "allowed": [
-    "https?://docs\\.example\\.com/[^\\s)\\]\"'`]*"
-  ],
+  "allowed": ["https?://docs\\.example\\.com/[^\\s)\\]\"'`]*"],
   "leak": [
-    { "re": "internal\\.example\\.com", "flags": "gi", "hint": "사내 도메인 — www.sample.com" },
-    { "re": "/Users/someone\\b", "flags": "g", "hint": "로컬 파일 경로 — 이미지면 크롭/모자이크" }
+    {
+      "re": "internal\\.example\\.com",
+      "flags": "gi",
+      "hint": "사내 도메인 — www.sample.com"
+    },
+    {
+      "re": "/Users/someone\\b",
+      "flags": "g",
+      "hint": "로컬 파일 경로 — 이미지면 크롭/모자이크"
+    }
   ],
-  "tone": [
-    { "re": "ACME", "flags": "g", "hint": "무기명 — 일반화" }
-  ]
+  "tone": [{ "re": "ACME", "flags": "g", "hint": "무기명 — 일반화" }]
 }
