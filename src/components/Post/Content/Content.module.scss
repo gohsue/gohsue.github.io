@@ -48,6 +48,15 @@
       max-width: $layout-post-width;
     }
 
+    // 본문에 직접 넣은 다이어그램. 표와 같은 폭으로 맞춘다.
+    // 제목 앵커 아이콘은 h2 하위에 있으므로 직계 자식만 대상으로 한다.
+    > svg {
+      display: block;
+      height: auto;
+      max-width: $layout-post-table-width;
+      width: 100%;
+    }
+
     h2 > a {
       visibility: hidden;
 
