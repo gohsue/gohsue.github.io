@@ -74,9 +74,9 @@ CloudFront(a.k.a CF)는 캐싱과 같은 다양한 기능을 제공하지만 이
 
 Behavior 하나는 이렇게 생겼다.
 
-| Precedence | Path pattern | Origin | Viewer protocol policy |
-| --- | --- | --- | --- |
-| 1 | `/conf/*` | `my-static.s3.ap-northeast-2.amazonaws.com` | Redirect HTTP to HTTPS |
+| Precedence | Path pattern | Origin                                      | Viewer protocol policy |
+| ---------- | ------------ | ------------------------------------------- | ---------------------- |
+| 1          | `/conf/*`    | `my-static.s3.ap-northeast-2.amazonaws.com` | Redirect HTTP to HTTPS |
 
 ### 공유 배경
 
@@ -187,8 +187,8 @@ _정적 배포에서 쓸 수 없는 것들_
 국제화를 진행하면, CF에 language prefix (`/kr`, `/en`, `/jp`)에 따른 처리가 추가로 필요하다.
 경로 하나가 언어 수만큼 늘어난다.
 
-| Path pattern | Origin |
-| --- | --- |
-| `/sign*` | 레거시 서버 |
-| `/en/sign*` | 레거시 서버 |
-| `/jp/sign*` | 레거시 서버 |
+| Path pattern | Origin      |
+| ------------ | ----------- |
+| `/sign*`     | 레거시 서버 |
+| `/en/sign*`  | 레거시 서버 |
+| `/jp/sign*`  | 레거시 서버 |

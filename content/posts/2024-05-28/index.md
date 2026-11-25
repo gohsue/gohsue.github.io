@@ -7,7 +7,7 @@ slug: "/posts/next-js-static-exports-with-i18n"
 category: "기술 공유"
 tags:
   - "Next.js"
-  - "i18n"
+  - "국제화"
   - "Static Exports"
 description: "Next.js 에서 정적 페이지 배포 (Static Exports)할 때 국제화 처리 하는 방법"
 socialImage: "media/240528-3.png"

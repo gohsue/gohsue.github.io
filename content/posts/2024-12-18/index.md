@@ -50,8 +50,8 @@ socialImage: "media/nextjs-automatic-caching.png"
 
 ### SSG 와 SSR 캐시 정책 비교
 
-| **SSG (getStaticProps)** | **SSR (getServerSideProps)** |
-| --- | --- |
+| **SSG (getStaticProps)**                    | **SSR (getServerSideProps)**                              |
+| ------------------------------------------- | --------------------------------------------------------- |
 | `s-maxage=31536000, stale-while-revalidate` | `private, no-cache, no-store, max-age=0, must-revalidate` |
 
 하지만.. 수정하기 앞서, 의문이 생겼음
@@ -69,10 +69,10 @@ _우린 v13을 사용하고 있는데, 해당 내용은 v14부터 있음..ㅋㅋ
 내용에 의하면, getStaticProps의 return 값에 revalidate 를 설정하지 않으면
 무조건 1년을 default로 설정한다는 얘기임
 
-| **랜더링 방식** | **revalidate (sec)** | **Cache Control** |
-| --- | --- | --- |
-| **SSG** | undefined, false | `s-maxage=3153600, stale-while-revalidate` |
-| **ISR** | 60 | `s-maxage=60, stale-while-revalidate` |
+| **랜더링 방식** | **revalidate (sec)** | **Cache Control**                          |
+| --------------- | -------------------- | ------------------------------------------ |
+| **SSG**         | undefined, false     | `s-maxage=3153600, stale-while-revalidate` |
+| **ISR**         | 60                   | `s-maxage=60, stale-while-revalidate`      |
 
 ## 적용 방법
 

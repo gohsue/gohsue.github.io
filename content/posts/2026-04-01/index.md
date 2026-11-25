@@ -60,7 +60,7 @@ import type { MissionSubmissionModalProps } from "./types";
 export const MissionSubmissionModalLazy = lazy(() =>
   import("./MissionSubmissionModal").then((m) => ({
     default: m.MissionSubmissionModal,
-  }))
+  })),
 ) as React.LazyExoticComponent<
   React.ComponentType<MissionSubmissionModalProps>
 >;
