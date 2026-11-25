@@ -2,7 +2,7 @@
 title: ESM-only 패키지를 dynamic import 하면 터진다
 date: "2026-04-07"
 template: "post"
-draft: true
+draft: false
 slug: "/posts/esm-only-dynamic-import"
 category: "디자인시스템 마이그레이션"
 tags:

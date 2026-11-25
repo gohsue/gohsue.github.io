@@ -2,7 +2,7 @@
 title: 같은 도메인에 경로마다 다른 앱 붙이기
 date: "2024-07-01"
 template: "post"
-draft: true
+draft: false
 slug: "/posts/one-domain-many-apps"
 category: "기술 공유"
 tags:

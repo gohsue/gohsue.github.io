@@ -2,7 +2,7 @@
 title: 마지막 글자가 딸려와요. - IME 이슈
 date: "2024-03-13"
 template: "post"
-draft: true
+draft: false
 slug: "/posts/ime-composing-issue"
 category: "트러블슈팅"
 tags:

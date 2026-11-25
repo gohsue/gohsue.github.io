@@ -2,7 +2,7 @@
 title: styles API 가 css props 를 이긴다
 date: "2026-04-23"
 template: "post"
-draft: true
+draft: false
 slug: "/posts/mantine-styles-api-vs-css-prop"
 category: "디자인시스템 마이그레이션"
 tags:

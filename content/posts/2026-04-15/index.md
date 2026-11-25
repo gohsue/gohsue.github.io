@@ -2,7 +2,7 @@
 title: 에이전트에게 디자인시스템 마이그레이션 맡기기
 date: "2026-04-15"
 template: "post"
-draft: true
+draft: false
 slug: "/posts/agent-driven-migration"
 category: "디자인시스템 마이그레이션"
 tags:

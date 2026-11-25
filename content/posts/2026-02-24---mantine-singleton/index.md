@@ -2,7 +2,7 @@
 title: mantine-core 버전과 앱 쉘의 singleton 충돌
 date: "2026-02-24"
 template: "post"
-draft: true
+draft: false
 slug: "/posts/mantine-singleton-conflict"
 category: "디자인시스템 마이그레이션"
 tags:

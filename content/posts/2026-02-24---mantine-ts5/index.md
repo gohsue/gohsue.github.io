@@ -2,7 +2,7 @@
 title: 라이브러리가 TS 5 문법을 쓸 때 pnpm patch로 버티기
 date: "2026-02-24"
 template: "post"
-draft: true
+draft: false
 slug: "/posts/pnpm-patch-const-type-parameter"
 category: "디자인시스템 마이그레이션"
 tags:

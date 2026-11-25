@@ -2,7 +2,7 @@
 title: CRA 환경에서 lockfile 수정했다가 빌드시간 3배 늘어났음
 date: "2024-11-10"
 template: "post"
-draft: true
+draft: false
 slug: "/posts/cra-lockfile-build-time"
 category: "트러블슈팅"
 tags:

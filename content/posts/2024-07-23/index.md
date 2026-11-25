@@ -2,7 +2,7 @@
 title: /_next/data 의 호스트를 바꾸고 싶어요
 date: "2024-07-23"
 template: "post"
-draft: true
+draft: false
 slug: "/posts/next-data-host"
 category: "트러블슈팅"
 tags:

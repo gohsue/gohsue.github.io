@@ -2,7 +2,7 @@
 title: 다국어 지원 페이지, 웬만하면 SSR 대신 ISR을 씁시다
 date: "2024-12-18"
 template: "post"
-draft: true
+draft: false
 slug: "/posts/i18n-ssr-to-isr"
 category: "기술 공유"
 tags:

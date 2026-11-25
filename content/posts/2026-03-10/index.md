@@ -2,7 +2,7 @@
 title: pnpm peer 의 진실 파헤치기
 date: "2026-03-10"
 template: "post"
-draft: true
+draft: false
 slug: "/posts/pnpm-peer-chain"
 category: "디자인시스템 마이그레이션"
 tags:

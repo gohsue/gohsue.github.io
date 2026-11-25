@@ -2,7 +2,7 @@
 title: 정적 파일에는 process.env가 없을 줄 알았다
 date: "2024-04-24"
 template: "post"
-draft: true
+draft: false
 slug: "/posts/static-export-process-env"
 category: "트러블슈팅"
 tags:

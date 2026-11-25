@@ -2,7 +2,7 @@
 title: 라이브러리 엔트리에 lazy export는 지양하자
 date: "2026-04-01"
 template: "post"
-draft: true
+draft: false
 slug: "/posts/avoid-lazy-export-in-library-entry"
 category: "트러블슈팅"
 tags:
