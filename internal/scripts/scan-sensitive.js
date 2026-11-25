@@ -58,6 +58,7 @@ function loadPatterns() {
     allowed: (raw.allowed || []).map((re) => new RegExp(re, "gi")),
     leak: compile(raw.leak),
     tone: compile(raw.tone),
+    toneExemptCategories: raw.toneExemptCategories || [],
   };
 }
 
@@ -66,7 +67,23 @@ function loadPatterns() {
  * leak    — 회사가 공개한 적 없는 자산. 노출 시 히스토리 재작성 대상 (스펙 §2.7).
  * tone    — 회사가 이미 공개한 용어. 유출은 아니나 D-1 무기명 방침에 따라 일반화 (스펙 §2.1).
  */
-const { allowed: ALLOWED, leak: LEAK, tone: TONE } = loadPatterns();
+const {
+  allowed: ALLOWED,
+  leak: LEAK,
+  tone: TONE,
+  toneExemptCategories: TONE_EXEMPT,
+} = loadPatterns();
+
+/**
+ * 회고처럼 본인과 동료 이름을 살려 쓰는 글은 무기명(D-1)이 성립하지 않는다.
+ * 그런 카테고리는 TONE 검사만 면제하고 LEAK 검사는 그대로 받는다.
+ */
+function isToneExempt(text) {
+  const fm = text.match(/^---\n([\s\S]*?)\n---/);
+  if (!fm) return false;
+  const category = fm[1].match(/^category:\s*"?([^"\n]+)"?/m);
+  return category ? TONE_EXEMPT.includes(category[1].trim()) : false;
+}
 
 function collectFiles(args) {
   if (args.length > 0) {
@@ -99,7 +116,9 @@ function maskAllowed(line) {
 
 function scanFile(file) {
   const findings = [];
-  const lines = fs.readFileSync(file, "utf8").split("\n");
+  const raw = fs.readFileSync(file, "utf8");
+  const toneExempt = isToneExempt(raw);
+  const lines = raw.split("\n");
 
   lines.forEach((raw, i) => {
     if (raw.includes("g1-allow")) return;
@@ -119,7 +138,7 @@ function scanFile(file) {
         return " ".repeat(m.length);
       });
     }
-    for (const { re, hint } of TONE) {
+    for (const { re, hint } of toneExempt ? [] : TONE) {
       line = line.replace(new RegExp(re.source, re.flags), (m, offset) => {
         findings.push({
           line: i + 1,
