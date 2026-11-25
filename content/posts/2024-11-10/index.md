@@ -4,13 +4,11 @@ date: "2024-11-10"
 template: "post"
 draft: true
 slug: "/posts/cra-lockfile-build-time"
-category: "ARTICLE"
+category: "트러블슈팅"
 tags:
-  - "CRA"
-  - "webpack"
+  - "번들링"
   - "pnpm"
-  - "Babel"
-  - "Troubleshooting"
+  - "webpack"
 description: "lockfile을 통째로 새로 만들었더니 빌드가 3분에서 8분이 됐다. 범인을 찾기까지의 디깅 기록"
 socialImage: "media/attempt-webpack-only.png"
 ---

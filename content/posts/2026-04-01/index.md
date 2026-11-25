@@ -4,13 +4,11 @@ date: "2026-04-01"
 template: "post"
 draft: true
 slug: "/posts/avoid-lazy-export-in-library-entry"
-category: "ARTICLE"
+category: "트러블슈팅"
 tags:
   - "React"
-  - "Tree-shaking"
   - "번들링"
   - "pnpm"
-  - "Troubleshooting"
 description: "React.lazy로 export한 컴포넌트가 트리셰이킹되지 않아 소비자 앱까지 끌려간 이야기"
 ---
 

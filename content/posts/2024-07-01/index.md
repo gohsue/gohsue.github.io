@@ -4,13 +4,12 @@ date: "2024-07-01"
 template: "post"
 draft: true
 slug: "/posts/one-domain-many-apps"
-category: "ARTICLE"
+category: "기술 공유"
 tags:
   - "Next.js"
   - "CloudFront"
   - "S3"
-  - "Static"
-  - "인프라"
+  - "Static Exports"
 description: "하나의 도메인에서 경로별로 Next.js 서버와 정적 페이지를 나눠 붙이는 방법. CloudFront behavior로 가르고, 서버와 정적 배포 중 무엇을 고를지 정리했다"
 socialImage: "media/nextjs-unsupported-features.png"
 ---

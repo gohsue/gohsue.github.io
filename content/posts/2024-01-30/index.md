@@ -4,13 +4,10 @@ date: "2024-01-30"
 template: "post"
 draft: false
 slug: "/posts/aws-lambda"
-category: "ARTICLE"
+category: "팁"
 tags:
   - "AWS"
   - "Lambda"
-  - "RDS"
-  - "Tip"
-  - "Effective"
 description: "Lambda를 이용하여 db 동작 시간 관리하는 방법"
 socialImage: "media/image-12.png"
 ---

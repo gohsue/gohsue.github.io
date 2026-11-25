@@ -4,10 +4,9 @@ date: "2023-11-20"
 template: "post"
 draft: false
 slug: "/posts/git-remote-error"
-category: "Tip"
+category: "팁"
 tags:
   - "Git"
-  - "Tip"
 description: "fatal: 'origin/dev' does not appear to be a git repository
 fatal: Could not read from remote repository. 에러를 만났을 때"
 socialImage: "./media/git-kraken.png"

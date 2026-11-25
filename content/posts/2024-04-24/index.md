@@ -4,12 +4,11 @@ date: "2024-04-24"
 template: "post"
 draft: true
 slug: "/posts/static-export-process-env"
-category: "ARTICLE"
+category: "트러블슈팅"
 tags:
   - "Next.js"
-  - "Static"
+  - "Static Exports"
   - "환경변수"
-  - "Troubleshooting"
 description: "Static Exports로 배포한 페이지에서 소셜 로그인이 계속 운영 환경변수를 바라봤다. 빌드 시점에 process.env.NODE_ENV가 production으로 박제돼 있었기 때문이다"
 socialImage: "media/build-time-env.png"
 ---

@@ -4,13 +4,11 @@ date: "2024-05-28"
 template: "post"
 draft: false
 slug: "/posts/next-js-static-exports-with-i18n"
-category: "ARTICLE"
+category: "기술 공유"
 tags:
   - "Next.js"
-  - "Static"
   - "i18n"
-  - "Tip"
-  - "Effective"
+  - "Static Exports"
 description: "Next.js 에서 정적 페이지 배포 (Static Exports)할 때 국제화 처리 하는 방법"
 socialImage: "media/240528-3.png"
 ---

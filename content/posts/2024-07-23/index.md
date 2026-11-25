@@ -4,13 +4,12 @@ date: "2024-07-23"
 template: "post"
 draft: true
 slug: "/posts/next-data-host"
-category: "ARTICLE"
+category: "트러블슈팅"
 tags:
   - "Next.js"
   - "SSG"
-  - "S3"
   - "CloudFront"
-  - "Static"
+  - "S3"
 description: "Next.js SSG가 만들어내는 _next/data JSON의 호스트를 CDN으로 바꾸려다, 바꿀 수 없다는 걸 알게 된 기록"
 socialImage: "media/build-output-json.png"
 ---

@@ -4,13 +4,12 @@ date: "2024-12-18"
 template: "post"
 draft: true
 slug: "/posts/i18n-ssr-to-isr"
-category: "ARTICLE"
+category: "기술 공유"
 tags:
   - "Next.js"
   - "ISR"
-  - "SSR"
+  - "캐싱"
   - "CloudFront"
-  - "Cache"
 description: "SSG 페이지의 기본 캐시 정책이 1년이라 CDN 캐시를 못 쓰고 있었다. ISR로 바꿔 응답 시간을 6배 줄인 기록"
 socialImage: "media/nextjs-automatic-caching.png"
 ---

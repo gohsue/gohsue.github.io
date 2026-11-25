@@ -4,12 +4,10 @@ date: "2024-03-13"
 template: "post"
 draft: true
 slug: "/posts/ime-composing-issue"
-category: "ARTICLE"
+category: "트러블슈팅"
 tags:
-  - "IME"
   - "React"
   - "한글"
-  - "Troubleshooting"
 description: "한글 입력 중 엔터나 방향키를 누르면 마지막 글자가 중복으로 들어가는 문제의 원인과 해결 방법"
 socialImage: "media/enter-todo.gif"
 ---
