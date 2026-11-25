@@ -34,9 +34,9 @@ export declare function useModalsStack<const T extends string>(
 제네릭 타입을 명시할 때, `T extends string` 를 `const T extends string` 로 사용하고 있는데,
 이는 ts5 문법이다.
 
-## const 제네릭이 뭔데
-
 제네릭에 `const` 를 붙이면 리터럴 타입으로 추론된다.
+
+차이비교
 
 ```typescript
 // const 없이
@@ -51,8 +51,6 @@ function useModalsStack<const T extends string>(modals: T[]): void;
 useModalsStack(["login", "signup"]);
 // T = "login" | "signup"  →  리터럴 유니온으로 추론
 ```
-
-이 차이가 쓰는 쪽에서는 이렇게 나타난다.
 
 ```typescript
 const stack = useModalsStack(["login", "signup"]);
@@ -75,9 +73,7 @@ useModalsStack(["login", "signup"] as const);
 ```
 
 `const` type parameter는 이 부담을 **라이브러리 쪽에서 흡수**해서
-사용자가 `as const` 를 안 써도 되게 해주는 문법이다.
-
-## pnpm patch 로 버티기
+사용자가 `as const`를 안 써도 되게 해주는 문법
 
 우리 쪽에서 ts를 쓴다고 mantine/core 내부를 직접 수정할 수도 없는 상황이기에,
 `pnpm patch` 를 사용해서 node_modules 내 타입 선언을 패치했다.
@@ -96,7 +92,7 @@ diff --git a/lib/components/Modal/use-modals-stack.d.ts b/lib/components/Modal/u
  export {};
 ```
 
-package.json에서 붙여주면 끝.
+package.json에서 붙여주면 끝
 
 ```json
 {
@@ -108,7 +104,7 @@ package.json에서 붙여주면 끝.
 }
 ```
 
-### 순서
+순서
 
 1. `pnpm patch @mantine/core@8.3.15` → 임시 디렉터리에 소스 복사
 2. 해당 디렉터리에서 파일 수정 (예: `const` 제거)

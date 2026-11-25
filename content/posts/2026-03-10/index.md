@@ -34,7 +34,7 @@ TypeError: core.createUseExternalEvents is not a function or its return value is
 
 mantine core 6.0.22 요?
 
-lockfile 을 열어보니 이렇다.
+lockfile 확인.
 
 ```text
 '@acme/ds-textinput-next':      1.0.2(@mantine/core@8.3.16)(@mantine/hooks@8.3.16)...
@@ -64,10 +64,11 @@ lockfile 을 열어보니 이렇다.
    dependency core로 peer chain 해제
 5. 번들링 사이즈엔 문제가 없나 확인
 
-## 번들 사이즈부터 확인
+## 5. 번들링 사이즈엔 문제가 없나 확인
 
-peer 를 dependency 로 올리면 중복 설치가 생겨 번들이 커지지 않을까?
-두 버전의 타볼을 비교해봤다. (npm registry에 unpackedSize 정보가 없어서 타볼 비교)
+1.1.4 과 1.1.10 번들사이즈 (unpackaged size) 비교 (둘다 type 2 를 추가한 상태)
+
+> npm registry에 unpackedSize 정보가 없어서 타볼(tarball) 비교
 
 | 항목                      | v1.1.4    | v1.1.10   | 차이                 |
 | ------------------------- | --------- | --------- | -------------------- |
@@ -78,19 +79,20 @@ peer 를 dependency 로 올리면 중복 설치가 생겨 번들이 커지지 �
 | `mantine-core-styles.css` | 231,651 B | 234,296 B | **+2,645 B (+1.1%)** |
 | 파일 수                   | 8         | 8         | 동일                 |
 
-아 생각해보니, 타볼엔 영향이 없다.. 타볼은 node_modules 가 안들어가고 메타정보만 담고있음.
-JS 번들은 오히려 소폭 줄었고, 늘어난 2.6KB는 Mantine AppShell 의 `data-mode='static'`
-관련 스타일이 추가된 것이었다.
+1차 확인
 
-peer 에서 dependency로 간다고 번들사이즈 자체를 늘리지 않는다.
+아 생각해보니, 타볼엔 영향이 없다.. 타볼은 node_modules 가 안들어가고 메타정보만 담고있음
 
-### 그럼 설치 시점에는?
+JS 번들은 오히려 줄었고(−51B ESM, −86B CJS), 늘어난 2.6KB 는
+Mantine AppShell `data-mode='static'` 스타일 추가분.
 
-`ds-react-next` 자체가 이미 `@mantine/core: ^8.3.16` 을 dependency로 들고 있고,
-하위 패키지들도 동일한 `^8.3.16` 을 선언하고 있으니 pnpm이 **같은 버전으로 resolve해서
-하나의 인스턴스를 공유**한다. 중복 설치가 일어나지 않는다.
+즉, peer 에서 dependency로 간다고 번들사이즈 자체를 늘리지 않는다.
 
-만약 하위 패키지들이 다른 range를 선언했다면 이야기가 달라진다.
+동일한 버전을 보고있다면, 동일한 버전을 끌어다 쓸거기 때문에 dependency로 올라가도 문제가 없다.
+`ds-react-next` 도 하위 패키지들도 전부 `^8.3.16`. pnpm 이 하나로 resolve 해서 인스턴스 공유.
+
+버전 여러개를 바라보고 있어도, 조건만 맞으면 하나를 본다. 높으면 설치하게된다.
+안 겹치면 각자 깔림.
 
 ```text
 # @mantine/core 최신이 8.4.5 인 상황에서
@@ -104,13 +106,13 @@ node_modules/
     @mantine+core@8.5.2/   ← ds-modals-provider-next 가 사용
 ```
 
-이렇게 **두 카피가 깔리고**, 런타임에 React context 불일치 같은 문제가 생길 수 있다.
-Mantine은 내부적으로 context를 쓰니까 core가 두 개면 provider-consumer 연결이 끊어진다.
+**두 카피가 깔림.** 런타임에 React context 불일치 가능.
+Mantine 은 내부적으로 context 를 쓰니까 core 가 두 개면 provider-consumer 연결이 끊어지는 것.
 
-결국 핵심은 `ds-react-next` 가 선언한 mantine 버전 range 안에 하위 패키지들의 range가
-들어와야 한다는 건데, 현재 전부 `^8.3.16` 으로 동일하니 당분간은 괜찮다.
+핵심은 `ds-react-next` 가 선언한 range 안에 하위 패키지 range 가 들어와야 한다는 것.
+지금은 전부 `^8.3.16` 이라 당분간 괜찮음.
 
-아무튼 당장 문제 없다 해산.
+아무튼 당장 문제 없다 해산
 
 ## 그래서 peer chain 이 뭐길래 core가 v6을 바라봤나
 
@@ -143,7 +145,7 @@ peer가 또 다른 peer를 의존하는 경우(peer chain), 중간에서 depende
 그래서 위 구조에서는 `@mantine/notifications` → peer core가
 manager(root)의 `@mantine/core@6` 을 바라보게 된다.
 
-## 진짜 그런지 직접 만들어봤다
+## 직접 만들어서 확인
 
 궁금해서 verdaccio 에 fake 타볼 만들어서 테스트해봤다.
 
@@ -173,18 +175,18 @@ lockfile 결과:
     fake-notifications: 1.0.1(fake-core@1.0.0)  # ❌ peer core 가 1.0.0
 ```
 
-그리고 pnpm은 **warning만 출력하고 설치를 진행한다.**
+pnpm 은 warning 만 뱉고 설치는 그대로 진행.
 
 ```text
 ✕ unmet peer fake-core@^2.0.0: found 1.0.0
 ```
 
-재현 성공. 가설이 맞았다.
+재현됨.
 
 ## 해결: peer chain 끊기
 
 `ds-notifications-provider-next` 에서 `@mantine/core`, `@mantine/notifications` 를
-peer → dependency 로 변경한다.
+peer → dependency 로 변경.
 
 ```diff
   # ds-notifications-provider-next
@@ -196,10 +198,10 @@ peer → dependency 로 변경한다.
 +   "@mantine/notifications": "^8.3.16"
 ```
 
-이렇게 하면 peer chain이 끊기고, 해당 패키지 자체에서 8.x를 확정하므로
-상위 사용처의 버전에 영향받지 않는다.
+이렇게 하면 peer chain 이 끊기고, 해당 패키지에서 8.x 를 확정하므로
+상위 사용처 버전에 영향받지 않음.
 
-실제로 올린 패키지는 이렇다.
+실제로 올린 패키지들.
 
 | 하위 패키지                                  | peer에서 dependency로 이동된 항목                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
