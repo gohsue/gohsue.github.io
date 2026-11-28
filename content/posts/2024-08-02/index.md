@@ -4,7 +4,7 @@ date: "2024-08-02"
 template: "post"
 draft: false
 slug: "/posts/infcon-2024-talk"
-category: "외부 활동"
+category: "외부활동"
 tags:
   - "발표"
   - "React"

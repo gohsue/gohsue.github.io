@@ -4,7 +4,7 @@ date: "2026-03-05"
 template: "post"
 draft: false
 slug: "/posts/mfe-gnb-header"
-category: "외부 활동"
+category: "외부활동"
 tags:
   - "Module Federation"
   - "MFE"

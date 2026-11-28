@@ -4,7 +4,7 @@ date: "2025-02-06"
 template: "post"
 draft: false
 slug: "/posts/i18n-t-wrapper-automation"
-category: "외부 활동"
+category: "외부활동"
 tags:
   - "i18n"
   - "AST"

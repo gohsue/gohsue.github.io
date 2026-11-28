@@ -4,7 +4,7 @@ date: "2026-06-06"
 template: "post"
 draft: false
 slug: "/posts/ds-migration-ai"
-category: "외부 활동"
+category: "외부활동"
 tags:
   - "mantine"
   - "AI"
