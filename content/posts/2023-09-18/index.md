@@ -4,7 +4,7 @@ date: "2023-09-18"
 template: "post"
 draft: false
 slug: "/posts/nextjs-standalone-docker"
-category: "기술블로그"
+category: "외부 활동"
 tags:
   - "Next.js"
   - "Docker"
