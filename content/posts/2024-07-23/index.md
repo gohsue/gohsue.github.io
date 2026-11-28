@@ -50,11 +50,11 @@ function SignUpPage() {
 예를 들어, 위 화면의 [알림 설정] 버튼이 `next/Link` 또는 `a` 태그라고 가정해보자.
 
 - `next/Link` 일 때,
-  - 처음 클릭 시: 깜빡 + 전체 로드 — chunks/pages js 로드
-  - 두번째 클릭 시: 부드럽게 화면 이동 — json 로드
+  - 처음 클릭 시: 깜빡 + 전체 로드 (chunks/pages js 로드)
+  - 두번째 클릭 시: 부드럽게 화면 이동 (json 로드)
 - `a` 태그 일 때,
-  - 처음 클릭 시: 깜빡 + 전체 로드 — chunks/pages js 로드
-  - 두번째 클릭 시: 깜빡 + 전체 로드 — chunks/pages js 로드
+  - 처음 클릭 시: 깜빡 + 전체 로드 (chunks/pages js 로드)
+  - 두번째 클릭 시: 깜빡 + 전체 로드 (chunks/pages js 로드)
 
 즉, json은 `부드러운 화면 전환`에서 사용된다고 볼 수 있다.
 

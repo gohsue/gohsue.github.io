@@ -61,7 +61,7 @@ stack.state.아무문자열; // ✅ 에러 안 남 (의미 없음)
 // const 있으면: state는 Record<"login" | "signup", boolean>
 stack.state.login; // ✅
 stack.state.signup; // ✅
-stack.state.typo; // ❌ 컴파일 에러 — 오타 잡아줌
+stack.state.typo; // ❌ 컴파일 에러 (오타 잡아줌)
 ```
 
 ### `const`가 없던 시절에는

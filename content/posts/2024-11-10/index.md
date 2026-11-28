@@ -238,7 +238,7 @@ resolution 시도
 
 | **admin**                                 | **b2b**                               | **b2c** |
 | ----------------------------------------- | ------------------------------------- | ------- |
-| ![admin 빌드 결과](media/build-admin.png) | ![b2b 빌드 결과](media/build-b2b.png) | —       |
+| ![admin 빌드 결과](media/build-admin.png) | ![b2b 빌드 결과](media/build-b2b.png) | -       |
 | 36.70s                                    | 1m 41.83s                             | 약 1m   |
 | ✅                                        | ✅                                    | ✅      |
 

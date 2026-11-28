@@ -21,8 +21,8 @@ description: "독립 배포되는 앱 여러 개가 헤더 하나를 같이 쓴�
 Module Federation 으로 헤더를 런타임에 불러오도록 바꿨다.
 그러니까 이번엔 다른 게 걸렸다. **페이지를 넘어갈 때 헤더가 깜빡인다.**
 
-- 깜빡임 — 쿠키와 CSS 로 "스냅샷"을 먼저 그려두고, 런타임 헤더가 올라오면 교체
-- 스크롤 애니메이션 — `height` 를 건드리면 리플로우가 난다. GPU 타는 `transform` 으로
+- 깜빡임: 쿠키와 CSS 로 "스냅샷"을 먼저 그려두고, 런타임 헤더가 올라오면 교체
+- 스크롤 애니메이션: `height` 를 건드리면 리플로우가 난다. GPU 타는 `transform` 으로
 
 구조를 완벽하게 짜는 쪽과 현실적으로 돌아가게 짜는 쪽에서 후자를 골랐다.
 왜 그랬는지가 원문의 절반이다.
@@ -38,5 +38,5 @@ Module Federation 으로 헤더를 런타임에 불러오도록 바꿨다.
 
 ## 같이 보면 좋은 글
 
-- [같은 도메인에 경로마다 다른 앱 붙이기](/posts/one-domain-many-apps) — 앱을 여러 개로 쪼갰을 때 도메인 쪽 이야기
-- [mantine-core 버전과 앱 쉘의 singleton 충돌](/posts/mantine-singleton-conflict) — 런타임에 합치면 생기는 singleton 문제
+- [같은 도메인에 경로마다 다른 앱 붙이기](/posts/one-domain-many-apps): 앱을 여러 개로 쪼갰을 때 도메인 쪽 이야기
+- [mantine-core 버전과 앱 쉘의 singleton 충돌](/posts/mantine-singleton-conflict): 런타임에 합치면 생기는 singleton 문제

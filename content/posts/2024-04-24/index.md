@@ -154,7 +154,7 @@ const ENV = helper(env);
 | ---- | ---------------------- | ---------------------- |
 | 1    | `window.env`           | `process.env.NODE_ENV` |
 | 2    | `global.env`           | `window.env`           |
-| 3    | `process.env.NODE_ENV` | —                      |
+| 3    | `process.env.NODE_ENV` | -                      |
 
 (버전 관리를 하고 있지만) 앱쉘을 사용하고 있는 다른 프로젝트에 영향이 가지 않도록 하기 위해서  
 `process.env.NODE_ENV`**가 존재하지 않을 때** `window.env`**를 확인하도록 처리했다.**

@@ -67,19 +67,19 @@ pnpm patch 적용, 빌드 확인.
 
 고치지 말고 **분류**하라고 시킨 것. 42개 에러가 11가지 패턴으로 묶여 나왔다.
 
-| #   | 패턴                                | 개수 | codemod 개선 가능?                |
-| --- | ----------------------------------- | ---- | --------------------------------- |
-| 1   | `import { type X }` → `import type` | 3    | O — `importsNotUsedAsValues` 감지 |
-| 2   | v6 타입 + v8 컴포넌트 혼용          | 3    | O — type import 도 같이 이동      |
-| 3   | styles selector 이름 변경           | 5+   | O — selector 매핑 테이블          |
-| 4   | `Select onChange` null 시그니처     | 10+  | O — 콜백 타입 변환                |
-| 5   | `theme.colors` → CSS 변수           | 4    | △ — 패턴 다양                     |
-| 6   | 제거/변경된 prop                    | 5    | O — prop 매핑                     |
-| 7   | 중복 attribute                      | 6    | O — 기존 prop 제거 로직           |
-| 8   | Accordion value 타입                | 2    | O                                 |
-| 9   | Emotion 타입 충돌                   | 2    | △                                 |
-| 10  | `Anchor weight` → `fw`              | 2    | O                                 |
-| 11  | `Text size` 숫자 → `fz`             | 1    | O                                 |
+| #   | 패턴                                | 개수 | codemod 개선 가능?               |
+| --- | ----------------------------------- | ---- | -------------------------------- |
+| 1   | `import { type X }` → `import type` | 3    | O: `importsNotUsedAsValues` 감지 |
+| 2   | v6 타입 + v8 컴포넌트 혼용          | 3    | O: type import 도 같이 이동      |
+| 3   | styles selector 이름 변경           | 5+   | O: selector 매핑 테이블          |
+| 4   | `Select onChange` null 시그니처     | 10+  | O: 콜백 타입 변환                |
+| 5   | `theme.colors` → CSS 변수           | 4    | △: 패턴 다양                     |
+| 6   | 제거/변경된 prop                    | 5    | O: prop 매핑                     |
+| 7   | 중복 attribute                      | 6    | O: 기존 prop 제거 로직           |
+| 8   | Accordion value 타입                | 2    | O                                |
+| 9   | Emotion 타입 충돌                   | 2    | △                                |
+| 10  | `Anchor weight` → `fw`              | 2    | O                                |
+| 11  | `Text size` 숫자 → `fz`             | 1    | O                                |
 
 11개 중 9개가 codemod 로 흡수 가능. 손으로 고쳤으면 그냥 사라졌을 정보다.
 
@@ -144,9 +144,9 @@ Running 2 agents…
 
 두 달 동안 떼어낸 순서
 
-1. **세팅** — 레포마다 반복하던 설치·설정을 `init` 스크립트로
-2. **분류** — 빌드 에러를 고치지 말고 패턴으로 묶게 해서 codemod 에 환원
-3. **반복** — 레포 단위 절차를 서브에이전트로 병렬 실행
+1. **세팅**: 레포마다 반복하던 설치·설정을 `init` 스크립트로
+2. **분류**: 빌드 에러를 고치지 말고 패턴으로 묶게 해서 codemod 에 환원
+3. **반복**: 레포 단위 절차를 서브에이전트로 병렬 실행
 
 공통점은 **고치라고 안 시켰다는 것**.
 찾고, 묶고, 정리해서 가져오게만 했다. 판단이랑 반영은 사람이 한번에.
