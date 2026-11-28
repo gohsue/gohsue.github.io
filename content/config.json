@@ -21,6 +21,10 @@
       "path": "/category/회고/"
     },
     {
+      "label": "기술블로그",
+      "path": "/category/기술블로그/"
+    },
+    {
       "label": "연락처",
       "path": "/pages/contacts"
     }
