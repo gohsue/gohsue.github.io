@@ -112,4 +112,4 @@ description: "올해의 목표는 이직이었고, 이뤘다. 해돋이와 응�
 
 ---
 
-_사내 [연말 회고](https://doc.clickup.com/d/3gfz7-5843/log/3gfz7-6165/%EC%97%B0%EB%A7%90-%ED%9A%8C%EA%B3%A0) 문서에 쓴 글을 옮겼습니다._
+_사내 [연말 회고](https://doc.clickup.com/d/3gfz7-5843/log/3gfz7-983256/%EA%B3%A0%EC%8A%88) 문서에 쓴 글을 옮겼습니다._
