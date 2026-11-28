@@ -1,5 +1,5 @@
 ---
-title: styles API 가 css props 를 이긴다
+title: Mantine v6 에서 styles API 가 Emotion css prop 을 이긴다
 date: "2026-04-23"
 template: "post"
 draft: false
@@ -9,12 +9,32 @@ tags:
   - "mantine"
   - "Emotion"
   - "CSS"
-description: "컴포넌트에 css prop 으로 준 값이 안 먹었다. 디자인시스템이 styles API 로 넣은 기본값에 밀리고 있었다"
+description: "Mantine v6 는 Emotion 기반이라 스타일 주는 방법이 두 가지다. 컴포넌트에 css prop 으로 준 값이 디자인시스템의 styles API 기본값에 밀리고 있었다"
 ---
 
 > Mantine v6를 쓰던 디자인시스템을 v8로 올리면서 만난 문제 중 하나다.
 > 배경과 전체 전략은
 > [AI로 디자인시스템 마이그레이션하기 (1)](https://tech.inflab.com/20260606-ds-migration-ai/)에 정리돼 있다.
+
+# styles API 와 css prop
+
+Mantine v6 는 내부가 Emotion 으로 되어있다. 그래서 스타일을 주는 방법이 두 가지다.
+
+**styles API** 는 Mantine 이 주는 방법이다. 컴포넌트 내부 요소를 이름으로 골라 스타일을 꽂는다.
+
+```tsx
+<Anchor styles={{ root: { alignItems: "flex-start" } }} />
+```
+
+`theme.components.Anchor.styles` 로 전역 기본값도 줄 수 있다. 디자인시스템이 쓰는 게 이쪽.
+
+**css prop** 은 Emotion 이 주는 방법이다. 컴포넌트를 쓰는 쪽에서 바깥에서 덮어쓴다.
+
+```tsx
+<Anchor css={styleLink} />
+```
+
+둘 다 결국 Emotion 클래스로 나간다. 그래서 같은 속성을 양쪽에서 주면 하나가 진다.
 
 # 문제
 

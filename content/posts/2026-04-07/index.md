@@ -28,13 +28,13 @@ which is available in all CommonJS modules.
 ```
 
 next 의 dynamic import는 내부적으로 cjs(require())를 사용하므로,
-ESM-only 의존하는 컴포넌트를 지연 로드하면 런타임 에러가 발생합니다.
+ESM-only 의존하는 컴포넌트를 지연 로드하면 런타임 에러가 발생한다.
 
 `query-string` 은 v9 부터 ESM-only. 그걸 의존하는 컴포넌트가 `next/dynamic` 으로 불리는 순간
 `require()` 경로를 타면서 깨짐.
 
 따라서 모달 등의 **지연 로드 대상의 라이브러리는 query-string v9 아래로 사용하거나,
-의존성없이 활용할 것을 권장**합니다!
+의존성없이 활용할 것을 권장**한다!
 
 - ESM-only 패키지의 하위 버전(CJS 지원) 사용
 - 의존성 없이 네이티브 API(URLSearchParams 등)로 대체

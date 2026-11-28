@@ -85,20 +85,20 @@ ds-react가 싱글톤이면, 여기서 사용하는 모든 패키지들은 manti
 
 신규 ds는 dependency로 core v8를 자체적으로 가지고 있기때문에 앱쉘과의 의존성은 격리된다.
 
-| 패키지 | `@mantine/core` 선언 | resolve 경로 |
-| --- | --- | --- |
-| `ds-react` (v6) | **peer** → root의 v6 사용 | `node_modules/@mantine/core` (v6) |
+| 패키지               | `@mantine/core` 선언          | resolve 경로                                                         |
+| -------------------- | ----------------------------- | -------------------------------------------------------------------- |
+| `ds-react` (v6)      | **peer** → root의 v6 사용     | `node_modules/@mantine/core` (v6)                                    |
 | `ds-react-next` (v8) | **dependency** → 자체 v8 포함 | `node_modules/.pnpm/…ds-react-next…/node_modules/@mantine/core` (v8) |
 
 `ds-react`가 singleton이니까 host ↔ 앱쉘 간에 `ds-react`는 하나로 공유되고,
-그 `ds-react`의 peer인 `@mantine/core@v6`도 자연스럽게 같은 걸 씁니다.
+그 `ds-react`의 peer인 `@mantine/core@v6`도 자연스럽게 같은 걸 쓴다.
 
-`ds-react-next`는 dependency로 v8을 자체적으로 들고 있으니 pnpm이 알아서 격리해주고요.
+`ds-react-next`는 dependency로 v8을 자체적으로 들고 있으니 pnpm이 알아서 격리해준다.
 
 `ds-react` **singleton이 사실상 v6 mantine을 간접적으로 보장**하고 있는 셈이라,
-`@mantine/core` singleton 없어도 됩니다.
+`@mantine/core` singleton 없어도 된다.
 
-## 다만!! hooks는 살짝 다르다
+다만!! hooks는 살짝 다르다.
 
 앱쉘 에서 직접적으로 쓰고 있기 때문에..
 

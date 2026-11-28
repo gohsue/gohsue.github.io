@@ -18,7 +18,7 @@ description: "React.lazy로 export한 컴포넌트가 트리셰이킹되지 않�
 
 ```text
 Import trace for requested module:
-./node_modules/.pnpm/@acme+app-shell@7.32.1_.../node_modules/@acme/app-shell/dist/MissionSubmissionModal-*.mjs
+./node_modules/.pnpm/@acme+app-shell@7.32.1_.../node_modules/@acme/app-shell/dist/FooModal-*.mjs
 ./node_modules/.pnpm/@acme+app-shell@7.32.1_.../node_modules/@acme/app-shell/dist/StickyHeaderSkeleton-*.mjs
 ./node_modules/.pnpm/@acme+app-shell@7.32.1_.../node_modules/@acme/app-shell/dist/skeleton.mjs
 
@@ -27,8 +27,8 @@ Attempted import error: 'desktopFirstMediaQuery' is not exported from '@acme/ds-
 
 ### 2가지의 에러 파악
 
-1. MissionSubmissionModal 컴포넌트를 앱 쉘 에서 사용하지 않지만 의존성 모듈에 포함되어있음
-   1. 여기서 사용되는 clapButton → ds v4 에는 해당 모듈이 존재하지 않음
+1. FooModal 컴포넌트를 앱 쉘 에서 사용하지 않지만 의존성 모듈에 포함되어있음
+   1. 여기서 사용되는 fooButton → ds v4 에는 해당 모듈이 존재하지 않음
 2. desktopFirstMediaQuery → ds v4 (legacy) 에는 해당 모듈이 존재하지 않음
 
 ## 해결 방법
@@ -36,15 +36,15 @@ Attempted import error: 'desktopFirstMediaQuery' is not exported from '@acme/ds-
 1. 모달 서브패스 적용 (엔트리에 submission modal이 import 되는것을 방지)
 2. desktopFirstMediaQuery 등 v4에서 제거된 미디어 쿼리 re-export
 
-## 왜 MissionSubmissionModal은 계속 포함되었던걸까?
+## 왜 FooModal은 계속 포함되었던걸까?
 
 의존성은 다음과 같이 구성되어있다.
 
-1. modals ← MissionSubmissionModal
+1. modals 패키지 ← FooModal
 2. 앱 쉘 ← dependency: `workspace:*` – modals
 3. 소비자 앱 ← dependency: `7.x.x` – 앱 쉘
 
-즉, 기대한 바로는 modals 기본 엔트리 파일에 MissionSubmissionModal 이 포함되더라도,
+즉, 기대한 바로는 modals 기본 엔트리 파일에 FooModal 이 포함되더라도,
 **앱 쉘 이 번들링 될 때 트리셰이킹이 되는 것을 기대한다.**
 
 하지만 트리셰이킹이 되지않고 그대로 consumer 에 전달됐다.
@@ -55,17 +55,15 @@ Attempted import error: 'desktopFirstMediaQuery' is not exported from '@acme/ds-
 ```tsx
 import { lazy } from "react";
 
-import type { MissionSubmissionModalProps } from "./types";
+import type { FooModalProps } from "./types";
 
-export const MissionSubmissionModalLazy = lazy(() =>
-  import("./MissionSubmissionModal").then((m) => ({
-    default: m.MissionSubmissionModal,
+export const FooModalLazy = lazy(() =>
+  import("./FooModal").then((m) => ({
+    default: m.FooModal,
   })),
-) as React.LazyExoticComponent<
-  React.ComponentType<MissionSubmissionModalProps>
->;
+) as React.LazyExoticComponent<React.ComponentType<FooModalProps>>;
 
-export type { MissionSubmissionModalProps };
+export type { FooModalProps };
 ```
 
 당장은 앱 쉘에서 사용하고 있는 모달들을 서브 패스로 처리했다.
