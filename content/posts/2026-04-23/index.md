@@ -1,5 +1,5 @@
 ---
-title: Mantine v6 에서 styles API 가 Emotion css prop 을 이긴다
+title: v8 로 옮기니 Emotion css prop 이 styles API 에 밀린다
 date: "2026-04-23"
 template: "post"
 draft: false
@@ -9,16 +9,27 @@ tags:
   - "mantine"
   - "Emotion"
   - "CSS"
-description: "Mantine v6 는 Emotion 기반이라 스타일 주는 방법이 두 가지다. 컴포넌트에 css prop 으로 준 값이 디자인시스템의 styles API 기본값에 밀리고 있었다"
+description: "v6 에서 css prop 으로 덮어쓰던 코드가 v8 에서는 디자인시스템의 styles API 기본값에 밀린다. 그대로 둘 수 없어 codemod 로 옮긴 이야기"
 ---
 
 > Mantine v6를 쓰던 디자인시스템을 v8로 올리면서 만난 문제 중 하나다.
 > 배경과 전체 전략은
 > [AI로 디자인시스템 마이그레이션하기 (1)](https://tech.inflab.com/20260606-ds-migration-ai/)에 정리돼 있다.
 
-# styles API 와 css prop
+# 배경
 
-Mantine v6 는 내부가 Emotion 으로 되어있다. 그래서 스타일을 주는 방법이 두 가지다.
+v6 는 Emotion 기반이라, 디자인시스템 컴포넌트를 가져다 쓰는 쪽에서
+`css` prop 으로 스타일을 덮어쓰는 코드가 쌓여 있었다.
+
+v8 로 올리면서도 Emotion 을 버리진 않았다. `emotionTransform` 을 끼워서
+`styles` 와 `css` 를 계속 쓸 수 있게 해뒀다.
+그런데 **그러면서 우선순위가 바뀌었다.**
+
+기존 코드의 `css` 가 디자인시스템이 `styles` 로 넣어둔 기본값에 밀린다.
+v6 때 멀쩡하던 화면이 v8 에서 틀어진다는 뜻이다.
+그대로 둘 수 없어서 codemod 로 옮겼다. 그 과정의 기록이다.
+
+## 스타일 주는 방법이 두 가지다
 
 **styles API** 는 Mantine 이 주는 방법이다. 컴포넌트 내부 요소를 이름으로 골라 스타일을 꽂는다.
 
