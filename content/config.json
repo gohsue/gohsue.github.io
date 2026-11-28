@@ -17,8 +17,8 @@
       "path": "/pages/about"
     },
     {
-      "label": "잡담",
-      "path": "/pages/tweets"
+      "label": "회고",
+      "path": "/category/회고/"
     },
     {
       "label": "연락처",
