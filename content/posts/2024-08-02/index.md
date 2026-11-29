@@ -6,6 +6,7 @@ draft: false
 slug: "/posts/infcon-2024-talk"
 category: "외부활동"
 tags:
+  - "네트워킹"
   - "발표"
   - "React"
   - "자동화"

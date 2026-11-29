@@ -6,6 +6,7 @@ draft: false
 slug: "/posts/nextjs-standalone-docker"
 category: "외부활동"
 tags:
+  - "회사 기술블로그"
   - "Next.js"
   - "Docker"
   - "배포"

@@ -6,7 +6,7 @@ draft: false
 slug: "/posts/fdc-agora-1"
 category: "외부활동"
 tags:
-  - "커뮤니티"
+  - "네트워킹"
   - "협업"
 description: "여러 회사 프론트엔드 개발자들이 모여 제품 개발 문화를 토론했다. 결론은 다들 비슷한 고민을 하고 있다는 것"
 ---

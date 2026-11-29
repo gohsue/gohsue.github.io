@@ -6,6 +6,7 @@ draft: false
 slug: "/posts/ds-migration-ai"
 category: "외부활동"
 tags:
+  - "회사 기술블로그"
   - "mantine"
   - "AI"
   - "codemod"

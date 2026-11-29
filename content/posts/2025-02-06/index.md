@@ -6,6 +6,7 @@ draft: false
 slug: "/posts/i18n-t-wrapper-automation"
 category: "외부활동"
 tags:
+  - "회사 기술블로그"
   - "i18n"
   - "AST"
   - "Babel"

@@ -6,6 +6,7 @@ draft: false
 slug: "/posts/first-open-source-contribution"
 category: "외부활동"
 tags:
+  - "네트워킹"
   - "오픈소스"
   - "React"
 description: "오픈소스 기여 모임 10기. react-spectrum 의 툴팁 delay 버그를 고치고, HeroUI 에 $10 기부했다"
