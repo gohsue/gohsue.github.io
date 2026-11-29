@@ -69,6 +69,35 @@
       max-width: 100%;
     }
 
+    // 본문 흐름을 끊지 않고 접어두는 블록. 브라우저 기본 모양이 본문과 따로 놀아서
+    // 표와 같은 테두리를 쓴다.
+    details {
+      border: 1px solid var(--color-table-border);
+      border-radius: 8px;
+      @include padding(0.4, 0.6);
+      @include margin-bottom(1);
+
+      > summary {
+        color: $color-gray;
+        cursor: pointer;
+        font-size: 0.9375em;
+        list-style-position: inside;
+        user-select: none;
+
+        &:hover {
+          color: var(--color-typographic-base-font);
+        }
+      }
+
+      &[open] > summary {
+        @include margin-bottom(0.5);
+      }
+
+      > :last-child {
+        margin-bottom: 0;
+      }
+    }
+
     // 표는 본문(640px)보다 넓게. 빌드 로그 같은 스크린샷을 칸에 나눠 담으면
     // 본문 폭에서는 알아볼 수 없을 만큼 작아진다.
     // 다만 컨테이너 끝(945px)까지 가면 본문과 따로 노니 여백의 절반만 먹는다.
