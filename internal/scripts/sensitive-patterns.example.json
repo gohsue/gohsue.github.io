@@ -7,9 +7,7 @@
     "정본은 비공개 저장소(archive-work/g1-sensitive-patterns.json)에 둔다.",
     "설치: cp <archive-work>/g1-sensitive-patterns.json internal/scripts/sensitive-patterns.json"
   ],
-  "allowed": [
-    "https?://docs\\.example\\.com/[^\\s)\\]\"'`]*"
-  ],
+  "allowed": ["https?://docs\\.example\\.com/[^\\s)\\]\"'`]*"],
   "leak": [
     {
       "re": "internal\\.example\\.com",
@@ -29,7 +27,5 @@
       "hint": "무기명 — 일반화"
     }
   ],
-  "toneExemptCategories": [
-    "회고"
-  ]
+  "toneExemptCategories": ["회고"]
 }
