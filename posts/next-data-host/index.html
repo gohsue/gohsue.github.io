@@ -1,0 +1,352 @@
+<!DOCTYPE html><html lang="en"><head><meta charSet="utf-8"/><meta http-equiv="x-ua-compatible" content="ie=edge"/><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/><meta name="generator" content="Gatsby 4.25.7"/><meta name="description" content="Next.js SSG가 만들어내는 _next/data JSON의 호스트를 CDN으로 바꾸려다, 바꿀 수 없다는 걸 알게 된 기록" data-gatsby-head="true"/><meta name="twitter:card" content="summary_large_image" data-gatsby-head="true"/><meta name="twitter:title" content="/_next/data 의 호스트를 바꾸고 싶어요 - GOHSUE" data-gatsby-head="true"/><meta name="twitter:description" content="Next.js SSG가 만들어내는 _next/data JSON의 호스트를 CDN으로 바꾸려다, 바꿀 수 없다는 걸 알게 된 기록" data-gatsby-head="true"/><meta name="og:title" content="/_next/data 의 호스트를 바꾸고 싶어요 - GOHSUE" data-gatsby-head="true"/><meta name="og:type" content="website" data-gatsby-head="true"/><meta name="og:description" content="Next.js SSG가 만들어내는 _next/data JSON의 호스트를 CDN으로 바꾸려다, 바꿀 수 없다는 걸 알게 된 기록" data-gatsby-head="true"/><meta name="image" content="https://gohsue.github.io/static/75cdd59609c69c704288a8942c748200/build-output-json.png" data-gatsby-head="true"/><meta name="og:image" content="https://gohsue.github.io/static/75cdd59609c69c704288a8942c748200/build-output-json.png" data-gatsby-head="true"/><meta name="twitter:image" content="https://gohsue.github.io/static/75cdd59609c69c704288a8942c748200/build-output-json.png" data-gatsby-head="true"/><meta name="theme-color" content="hsl(31, 92%, 62%)"/><style data-href="/styles.81ccb5523715e267da2c.css" data-identity="gatsby-global-css">@import url(https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.0/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css);:after,:before,:root{--color-white:#fff;--color-primary:#5c92ff;--color-secondary:#f7a145;--color-prism-background:#f7f7f7;--color-typographic-base-font:#242933;--color-typographic-link-p-font:#5c92ff;--color-typographic-link-s-font:#f7a145;--color-page-border:#f7f7f7;--color-page-background:#fff;--color-sidebar-border:#f7f7f7;--color-sidebar-border-fade:#fff;--color-contacts-border:#f7f7f7;--color-button-border:#f7f7f7;--color-button-color:#242933;--color-table-border:#dbdfe6;--color-table-header-background:#f6f7f9;--color-theme-switcher:#3f485a;--color-theme-switcher-hover:#5c92ff}.dark :after,.dark :before,:root.dark{--color-white:#fff;--color-primary:#5c92ff;--color-secondary:#f7a145;--color-prism-background:#191d24;--color-typographic-base-font:#fff;--color-typographic-link-p-font:#5c92ff;--color-typographic-link-s-font:#f7a145;--color-page-border:#3f485a;--color-page-background:#242933;--color-sidebar-border:#3f485a;--color-sidebar-border-fade:#242933;--color-contacts-border:#3f485a;--color-button-border:#3f485a;--color-button-color:#fff;--color-table-border:#3b4354;--color-table-header-background:#20242d;--color-theme-switcher:#f7f7f7;--color-theme-switcher-hover:#5c92ff}html{font-size:100}body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%;background:var(--color-page-background);color:var(--color-typographic-base-font);font-size:16px;line-height:1.625;margin:0 0 0 calc(100vw - 100%);text-rendering:optimizelegibility}body,h1,h2,h3,h4,h5,h6{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif}h1,h2,h3,h4,h5,h6{font-weight:600}h1{font-size:40px;line-height:52px;margin-bottom:26px;margin-top:104px}h2{font-size:27px;line-height:39px}h2,h3{margin-bottom:13px;margin-top:52px}h3{font-size:22px;line-height:26px}h4{font-size:19.2px;margin-top:39px}h4,h5{line-height:26px;margin-bottom:13px}h5,h6{font-size:16px;margin-top:65px}h6{line-height:26px;margin-bottom:13px}img{max-width:100%}hr,img{border:0;display:block}hr{background-image:linear-gradient(180deg,transparent 1px,transparent 11px,#242933 0,#242933 15px,transparent 0,transparent 26px);background-size:100% 26px;color:var(--color-typographic-base-font);height:26px;margin:52px auto;width:100px}a{color:var(--color-typographic-link-p-font);text-decoration:none}a:active,a:focus,a:hover{color:var(--color-typographic-link-s-font)}b,strong{font-weight:600}ul{list-style:square;margin-bottom:26px}ul li{margin-bottom:10px;padding:0 5px}p{line-height:26px;margin-bottom:26px}blockquote{font-style:italic;padding:0;text-align:center}figure{display:block;height:auto;width:100%}figcaption{color:var(--color-typographic-base-font);font-size:14px;font-style:italic;line-height:19.5px;margin-bottom:0;margin-top:6.5px;text-align:center}@media screen and (min-width:685px){figure.float-left,figure.float-right{max-width:310px;padding:0 26px}.float-right{float:right}.float-left{float:left}}code[class*=language-],pre[class*=language-]{word-wrap:normal;color:#657b83;font-family:Consolas,Monaco,Andale Mono,Ubuntu Mono,monospace;font-size:1em;-webkit-hyphens:none;hyphens:none;line-height:1.5;-o-tab-size:4;tab-size:4;text-align:left;white-space:pre;word-break:normal;word-spacing:normal}pre[class*=language-]{border-radius:.3em;margin:.5em 0;overflow:auto;padding:1em}:not(pre)>code[class*=language-],pre[class*=language-]{background-color:var(--color-prism-background)}:not(pre)>code[class*=language-]{border-radius:.3em;padding:.1em}code[class*=language-] ::selection,code[class*=language-]::selection,pre[class*=language-] ::selection,pre[class*=language-]::selection{background:#073642}.token.cdata,.token.comment,.token.doctype,.token.prolog{color:#93a1a1}.token.punctuation{color:#586e75}.namespace{opacity:.7}.token.boolean,.token.constant,.token.deleted,.token.number,.token.property,.token.symbol,.token.tag{color:#268bd2}.token.attr-name,.token.builtin,.token.char,.token.inserted,.token.selector,.token.string,.token.url{color:#2aa198}.token.entity{background:#eee8d5;color:#657b83;cursor:help}.token.atrule,.token.attr-value,.token.keyword{color:#859900}.token.class-name,.token.function{color:#b58900}.token.important,.token.regex,.token.variable{color:#cb4b16}.token.bold,.token.important{font-weight:700}.token.italic{font-style:italic}*{font-feature-settings:"ss01";font-family:Wanted Sans Variable,Wanted Sans,-apple-system,BlinkMacSystemFont,system-ui,Segoe UI,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,sans-serif}.gatsby-resp-image-wrapper+em,img+em{color:#7f8ba4;display:block;text-align:center}img{border-radius:.25rem}code[class*=language-],pre[class*=language-]{color:#7f8ba4}code[class*=language-text],pre[class*=language-text]{color:var(--color-primary)}:not(pre)>code[class*=language-]{overflow-wrap:break-word;padding:.1em .3em;white-space:pre-wrap}blockquote p{border-left:2px solid var(--color-primary);padding-left:1rem;text-align:left}p.warning{background-color:#fffcf5;border:0;border-radius:.5rem;font-style:normal;padding:.75rem;text-align:left}.dark p.warning,p.warning{color:var(--color-secondary)}.dark p.warning{background-color:#4e443b;opacity:.7}.Feed-module--feed--a6204 .Feed-module--item--c7a63{margin-bottom:32.5px}.Feed-module--feed--a6204 .Feed-module--item--c7a63:last-child{margin-bottom:13px}.Feed-module--feed--a6204 .Feed-module--item--c7a63 .Feed-module--title--f252f{font-size:27px;line-height:39px;margin-bottom:13px;margin-top:0}.Feed-module--feed--a6204 .Feed-module--item--c7a63 .Feed-module--title--f252f .Feed-module--link--6123b{color:var(--color-typographic-base-font)}.Feed-module--feed--a6204 .Feed-module--item--c7a63 .Feed-module--title--f252f .Feed-module--link--6123b:focus,.Feed-module--feed--a6204 .Feed-module--item--c7a63 .Feed-module--title--f252f .Feed-module--link--6123b:hover{border-bottom:1px solid #242933;color:var(--color-typographic-base-font)}.Feed-module--feed--a6204 .Feed-module--item--c7a63 .Feed-module--description--57348{font-size:16px;line-height:26px;margin-bottom:19.5px}.Feed-module--feed--a6204 .Feed-module--item--c7a63 .Feed-module--meta--250c2 .Feed-module--time--72864{color:var(--color-typographic-base-font);font-size:14px;font-weight:600;text-transform:uppercase}.Feed-module--feed--a6204 .Feed-module--item--c7a63 .Feed-module--meta--250c2 .Feed-module--divider--81a18{margin:0 13px}.Feed-module--feed--a6204 .Feed-module--item--c7a63 .Feed-module--meta--250c2 .Feed-module--category--59f58 .Feed-module--link--6123b{color:var(--color-secondary);font-size:14px;font-weight:600;text-transform:uppercase}.Feed-module--feed--a6204 .Feed-module--item--c7a63 .Feed-module--meta--250c2 .Feed-module--category--59f58 .Feed-module--link--6123b:focus,.Feed-module--feed--a6204 .Feed-module--item--c7a63 .Feed-module--meta--250c2 .Feed-module--category--59f58 .Feed-module--link--6123b:hover{color:#5c92ff}.Feed-module--feed--a6204 .Feed-module--item--c7a63 .Feed-module--more--51a4e{color:var(--color-primary);font-size:16px}.Feed-module--feed--a6204 .Feed-module--item--c7a63 .Feed-module--more--51a4e:focus,.Feed-module--feed--a6204 .Feed-module--item--c7a63 .Feed-module--more--51a4e:hover{border-bottom:1px solid #5c92ff;color:var(--color-primary)}.Layout-module--layout--2c933{margin-left:auto;margin-right:auto;max-width:1070px}.Layout-module--layout--2c933:before{content:"";display:table}.Layout-module--layout--2c933:after{clear:both;content:"";display:table}.Page-module--page--24e03{margin-bottom:52px}.Page-module--page--24e03 .Page-module--inner--4b31d{padding:26px 19.5px 0}.Page-module--page--24e03 .Page-module--title--90338{font-size:40px;font-weight:600;line-height:52px;margin-bottom:37.7px;margin-top:0}.Page-module--page--24e03 .Page-module--body--561c4{font-size:16px;line-height:26px;margin:0 0 26px}@media screen and (min-width:685px){.Page-module--page--24e03{width:calc(58.275% - 12.5px)}.Page-module--page--24e03:nth-child(1n){clear:none;float:left;margin-right:30px}.Page-module--page--24e03:last-child{margin-right:0}.Page-module--page--24e03:nth-child(12n){float:right;margin-right:0}.Page-module--page--24e03:nth-child(12n+1){clear:both}.Page-module--page--24e03 .Page-module--inner--4b31d{padding:32.5px 19.5px 0}}@media screen and (min-width:960px){.Page-module--page--24e03{width:calc(66.6% - 10px)}.Page-module--page--24e03:nth-child(1n){clear:none;float:left;margin-right:30px}.Page-module--page--24e03:last-child{margin-right:0}.Page-module--page--24e03:nth-child(3n){float:right;margin-right:0}.Page-module--page--24e03:nth-child(3n+1){clear:both}.Page-module--page--24e03 .Page-module--inner--4b31d{padding:39px 26px 0}}.Pagination-module--pagination--d61cb{display:flex;margin-top:52px}.Pagination-module--pagination--d61cb .Pagination-module--previous--4a76b{text-align:left;width:50%}.Pagination-module--pagination--d61cb .Pagination-module--previous--4a76b .Pagination-module--previousLink--5590d{color:var(--color-secondary);font-size:26px;font-weight:700}.Pagination-module--pagination--d61cb .Pagination-module--previous--4a76b .Pagination-module--previousLink--5590d:focus,.Pagination-module--pagination--d61cb .Pagination-module--previous--4a76b .Pagination-module--previousLink--5590d:hover{color:var(--color-primary)}.Pagination-module--pagination--d61cb .Pagination-module--previous--4a76b .Pagination-module--previousLink--5590d.Pagination-module--disable--7e105{color:#3f485a;pointer-events:none}.Pagination-module--pagination--d61cb .Pagination-module--next--1cab8{text-align:right;width:50%}.Pagination-module--pagination--d61cb .Pagination-module--next--1cab8 .Pagination-module--nextLink--532ff{color:var(--color-secondary);font-size:26px;font-weight:700}.Pagination-module--pagination--d61cb .Pagination-module--next--1cab8 .Pagination-module--nextLink--532ff:focus,.Pagination-module--pagination--d61cb .Pagination-module--next--1cab8 .Pagination-module--nextLink--532ff:hover{color:var(--color-primary)}.Pagination-module--pagination--d61cb .Pagination-module--next--1cab8 .Pagination-module--nextLink--532ff.Pagination-module--disable--7e105{color:#3f485a;pointer-events:none}.Button-module--button--b1113{border:1px solid var(--color-button-border);border-radius:20px;color:var(--color-button-color);display:inline-block;font-size:16px;font-weight:400;height:40px;line-height:40px;margin-left:auto;margin-right:auto;padding:0 26px;text-align:center;text-decoration:none}.Button-module--button--b1113:focus,.Button-module--button--b1113:hover{color:#5c92ff}.ThemeSwitcher-module--themeSwitcher--8a77f{--color:var(--color-theme-switcher)}.ThemeSwitcher-module--themeSwitcher--8a77f .ThemeSwitcher-module--button--7cb7b{align-items:center;background:transparent;border:0;cursor:pointer;display:flex;justify-content:center;outline:0}.ThemeSwitcher-module--themeSwitcher--8a77f .ThemeSwitcher-module--button--7cb7b svg{stroke:var(--color);pointer-events:none;transition:stroke .4s}.ThemeSwitcher-module--themeSwitcher--8a77f .ThemeSwitcher-module--button--7cb7b:hover{--color:var(--color-theme-switcher-hover)}.ThemeSwitcher-module--themeSwitcher--8a77f .ThemeSwitcher-module--moon--10537{stroke-dasharray:0 1px;opacity:0;transition:stroke-dasharray .2s ease-in,opacity .4s ease-in}.ThemeSwitcher-module--themeSwitcher--8a77f .ThemeSwitcher-module--sun--2163a{stroke-dasharray:1px 1px;opacity:1;transition:stroke-dasharray .2s ease-in,opacity .4s ease-in}.ThemeSwitcher-module--themeSwitcher--8a77f.ThemeSwitcher-module--dark--6db0c .ThemeSwitcher-module--moon--10537{stroke-dasharray:1px 1px;opacity:1}.ThemeSwitcher-module--themeSwitcher--8a77f.ThemeSwitcher-module--dark--6db0c .ThemeSwitcher-module--sun--2163a{stroke-dasharray:0 1px;opacity:0}.Author-module--author--cbd31 .Author-module--photo--9787b{background-clip:padding-box;border-radius:50%;display:inline-block;height:75px;margin-bottom:0;width:75px}.Author-module--author--cbd31 .Author-module--photo--9787b img{border-radius:50%}.Author-module--author--cbd31 .Author-module--title--cf7e5{font-size:18px;font-weight:600;line-height:29.25px;margin:0}.Author-module--author--cbd31 .Author-module--title--cf7e5 .Author-module--link--09c17,.Author-module--author--cbd31 .Author-module--title--cf7e5 .Author-module--link--09c17:focus,.Author-module--author--cbd31 .Author-module--title--cf7e5 .Author-module--link--09c17:hover{color:var(--color-typographic-base-font)}.Author-module--author--cbd31 .Author-module--subtitle--86ec5{color:#7f8ba4;line-height:26px;margin-bottom:26px}.Author-module--author--cbd31 .Author-module--titleContainer--4f576{align-items:center;display:flex;justify-content:space-between;margin:13px 0}.Icon-module--icon--1d7da{fill:currentcolor;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;speak:none;stroke:currentcolor;stroke-width:0;display:inline-block;font-style:normal;font-variant:normal;font-weight:400;height:1em;line-height:1em;text-align:center;text-transform:none;width:1em}.Contacts-module--contacts--09178{margin-bottom:26px}.Contacts-module--contacts--09178 .Contacts-module--list--9670b{display:flex;flex-flow:row wrap;flex-grow:0;flex-shrink:0;list-style:none;margin:13px 0;max-width:165px;padding:0}.Contacts-module--contacts--09178 .Contacts-module--list--9670b .Contacts-module--item--f9cb0{align-content:center;align-items:center;border:1px solid var(--color-contacts-border);border-radius:50%;display:flex;height:40px;justify-content:center;line-height:40px;margin:6.5px;padding:0;text-align:center;width:40px}.Contacts-module--contacts--09178 .Contacts-module--list--9670b .Contacts-module--item--f9cb0:nth-child(3n+1){margin-left:0}.Contacts-module--contacts--09178 .Contacts-module--list--9670b .Contacts-module--item--f9cb0 .Contacts-module--link--de1e0{border:0;color:var(--color-typographic-base-font);cursor:pointer;display:flex}.Contacts-module--contacts--09178 .Contacts-module--list--9670b .Contacts-module--item--f9cb0 .Contacts-module--link--de1e0:focus,.Contacts-module--contacts--09178 .Contacts-module--list--9670b .Contacts-module--item--f9cb0 .Contacts-module--link--de1e0:hover{color:var(--color-typographic-link-p-font)}.Copyright-module--copyright--2c602{color:#7f8ba4;font-size:14px}.Menu-module--menu--113a9{margin-bottom:26px}.Menu-module--menu--113a9 .Menu-module--list--e1ae3{list-style:none;margin:0;padding:0}.Menu-module--menu--113a9 .Menu-module--list--e1ae3 .Menu-module--item--8b679{margin:13px 0;padding:0}.Menu-module--menu--113a9 .Menu-module--list--e1ae3 .Menu-module--item--8b679 .Menu-module--link--a6f02{border:0;color:var(--color-typographic-base-font);font-size:16px;font-weight:400}.Menu-module--menu--113a9 .Menu-module--list--e1ae3 .Menu-module--item--8b679 .Menu-module--link--a6f02:focus,.Menu-module--menu--113a9 .Menu-module--list--e1ae3 .Menu-module--item--8b679 .Menu-module--link--a6f02:hover{border-bottom:1px solid #5c92ff;color:#5c92ff}.Menu-module--menu--113a9 .Menu-module--list--e1ae3 .Menu-module--item--8b679 .Menu-module--link--a6f02.Menu-module--active--6cb74{border-bottom:1px solid var(--color-typographic-base-font);color:var(--color-typographic-base-font)}.Sidebar-module--sidebar--1bfa1{width:100%}.Sidebar-module--sidebar--1bfa1 .Sidebar-module--inner--344d0{padding:26px 19.5px 0;position:relative}.Sidebar-module--sidebar--1bfa1 .Sidebar-module--inner--344d0:after{background:var(--color-sidebar-border);background:linear-gradient(to bottom,var(--color-sidebar-border) 0,var(--color-sidebar-border) 48%,var(--color-sidebar-border-fade) 100%)}@media screen and (min-width:685px){.Sidebar-module--sidebar--1bfa1{width:calc(41.625% - 17.5px)}.Sidebar-module--sidebar--1bfa1:nth-child(1n){clear:none;float:left;margin-right:30px}.Sidebar-module--sidebar--1bfa1:last-child{margin-right:0}.Sidebar-module--sidebar--1bfa1:nth-child(12n){float:right;margin-right:0}.Sidebar-module--sidebar--1bfa1:nth-child(12n+1){clear:both}.Sidebar-module--sidebar--1bfa1 .Sidebar-module--inner--344d0{padding:32.5px 19.5px 0}.Sidebar-module--sidebar--1bfa1 .Sidebar-module--inner--344d0:after{bottom:0;content:"";height:540px;position:absolute;right:-10px;top:30px;width:1px}}@media screen and (min-width:960px){.Sidebar-module--sidebar--1bfa1{width:calc(33.3% - 20px)}.Sidebar-module--sidebar--1bfa1:nth-child(1n){clear:none;float:left;margin-right:30px}.Sidebar-module--sidebar--1bfa1:last-child{margin-right:0}.Sidebar-module--sidebar--1bfa1:nth-child(3n){float:right;margin-right:0}.Sidebar-module--sidebar--1bfa1:nth-child(3n+1){clear:both}.Sidebar-module--sidebar--1bfa1 .Sidebar-module--inner--344d0{padding:39px}}.Author-module--author--1c58d{border-top:1px solid var(--color-page-border);line-height:26px;margin-bottom:52px;margin-top:26px;max-width:640px;padding-top:26px}.Author-module--author--1c58d .Author-module--bio--08950 .Author-module--twitter--90647{display:block;text-decoration:underline}.Author-module--author--1c58d .Author-module--bio--08950 .Author-module--twitter--90647:focus,.Author-module--author--1c58d .Author-module--bio--08950 .Author-module--twitter--90647:hover{color:var(--color-typographic-link-s-font)}@media screen and (min-width:685px){.Author-module--author--1c58d{margin-left:auto;margin-right:auto}}.Content-module--content--80d58{margin:0 auto;max-width:945px;padding:0 13px}.Content-module--content--80d58 .Content-module--title--09504{font-size:32px;font-weight:600;line-height:42.9px;margin:26px auto 0;max-width:640px;text-align:center}.Content-module--content--80d58 .Content-module--body--726c2 figure{margin-bottom:26px}.Content-module--content--80d58 .Content-module--body--726c2 figure blockquote{font-style:italic;margin-top:0;padding:26px 0;text-align:center}.Content-module--content--80d58 .Content-module--body--726c2 figure blockquote p{font-size:26.9072px;line-height:39px;margin-bottom:26px;margin-top:0;max-width:640px}.Content-module--content--80d58 .Content-module--body--726c2 a{text-decoration:underline}.Content-module--content--80d58 .Content-module--body--726c2 *{margin-left:auto;margin-right:auto;max-width:640px}.Content-module--content--80d58 .Content-module--body--726c2>svg{display:block;height:auto;max-width:792.5px;width:100%}.Content-module--content--80d58 .Content-module--body--726c2 h2>a{visibility:hidden}.Content-module--content--80d58 .Content-module--body--726c2 h2>a>svg{fill:var(--color-typographic-base-font)}.Content-module--content--80d58 .Content-module--body--726c2 img{max-width:100%}.Content-module--content--80d58 .Content-module--body--726c2 details{border:1px solid var(--color-table-border);border-radius:8px;margin-bottom:26px;padding:10.4px 15.6px}.Content-module--content--80d58 .Content-module--body--726c2 details>summary{color:#7f8ba4;cursor:pointer;font-size:.9375em;list-style-position:inside;-webkit-user-select:none;user-select:none}.Content-module--content--80d58 .Content-module--body--726c2 details>summary:hover{color:var(--color-typographic-base-font)}.Content-module--content--80d58 .Content-module--body--726c2 details[open]>summary{margin-bottom:13px}.Content-module--content--80d58 .Content-module--body--726c2 details>:last-child{margin-bottom:0}.Content-module--content--80d58 .Content-module--body--726c2 table{border:1px solid var(--color-table-border);border-collapse:separate;border-radius:8px;border-spacing:0;font-size:.9375em;margin-bottom:26px;max-width:792.5px;table-layout:fixed;width:100%}.Content-module--content--80d58 .Content-module--body--726c2 table td,.Content-module--content--80d58 .Content-module--body--726c2 table th{border-bottom:1px solid var(--color-table-border);border-right:1px solid var(--color-table-border);max-width:none;padding:10.4px 15.6px;text-align:left;vertical-align:top;word-break:break-word}.Content-module--content--80d58 .Content-module--body--726c2 table thead th{background-color:var(--color-table-header-background);font-weight:600}.Content-module--content--80d58 .Content-module--body--726c2 table td:last-child,.Content-module--content--80d58 .Content-module--body--726c2 table th:last-child{border-right:0}.Content-module--content--80d58 .Content-module--body--726c2 table tr:last-child td{border-bottom:0}.Content-module--content--80d58 .Content-module--body--726c2 table thead tr:first-child th:first-child{border-top-left-radius:7px}.Content-module--content--80d58 .Content-module--body--726c2 table thead tr:first-child th:last-child{border-top-right-radius:7px}.Content-module--content--80d58 .Content-module--body--726c2 table tbody tr:last-child td:first-child{border-bottom-left-radius:7px}.Content-module--content--80d58 .Content-module--body--726c2 table tbody tr:last-child td:last-child{border-bottom-right-radius:7px}.Content-module--content--80d58 .Content-module--body--726c2 table .gatsby-resp-image-wrapper{max-width:100%!important}@media screen and (min-width:960px){.Content-module--content--80d58{padding:0}.Content-module--content--80d58 .Content-module--title--09504{font-size:48px;line-height:58.5px;margin-bottom:39px;margin-top:58.5px}.Content-module--content--80d58 .Content-module--body--726c2,.Content-module--content--80d58 .Content-module--body--726c2 p{font-size:18px;line-height:29.25px;margin-bottom:29.25px}.Content-module--content--80d58 .Content-module--body--726c2 h2>a{padding-right:13px;visibility:unset}}.Meta-module--meta--dae0a .Meta-module--date--4d30d{font-style:italic}.Tags-module--tags--18589{margin-bottom:13px}.Tags-module--tags--18589 .Tags-module--list--82ae6{list-style:none;padding:0}.Tags-module--tags--18589 .Tags-module--list--82ae6 .Tags-module--item--52015{display:inline-block;margin:6.5px 0}@media screen and (min-width:685px){.Tags-module--tags--18589 .Tags-module--list--82ae6 .Tags-module--item--52015:first-child{margin-left:0;padding-left:0}}.Post-module--post--3a994 .Post-module--content--3c6e5{margin:0 auto}.Post-module--post--3a994 .Post-module--comments--d3b99,.Post-module--post--3a994 .Post-module--footer--f8705{margin:0 auto;max-width:640px;padding:0 13px}.Post-module--post--3a994 .Post-module--buttons--2972d{align-items:center;display:flex;justify-content:center;margin:26px 0 0;text-align:center}.Post-module--post--3a994 .Post-module--buttons--2972d .Post-module--buttonArticles--d793a{margin:0 13px 0 0}@media screen and (min-width:960px){.Post-module--post--3a994 .Post-module--comments--d3b99,.Post-module--post--3a994 .Post-module--footer--f8705{padding:0}.Post-module--post--3a994 .Post-module--buttons--2972d{left:30px;margin:0 13px 0 0;max-width:none;position:fixed;top:30px}}</style><title data-gatsby-head="true">/_next/data 의 호스트를 바꾸고 싶어요 - GOHSUE</title><link rel="alternate" type="application/rss+xml" title="GOHSUE" href="/rss.xml"/><style type="text/css">
+    .anchor.before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: translateX(-100%);
+      padding-right: 4px;
+    }
+    .anchor.after {
+      display: inline-block;
+      padding-left: 4px;
+    }
+    h1 .anchor svg,
+    h2 .anchor svg,
+    h3 .anchor svg,
+    h4 .anchor svg,
+    h5 .anchor svg,
+    h6 .anchor svg {
+      visibility: hidden;
+    }
+    h1:hover .anchor svg,
+    h2:hover .anchor svg,
+    h3:hover .anchor svg,
+    h4:hover .anchor svg,
+    h5:hover .anchor svg,
+    h6:hover .anchor svg,
+    h1 .anchor:focus svg,
+    h2 .anchor:focus svg,
+    h3 .anchor:focus svg,
+    h4 .anchor:focus svg,
+    h5 .anchor:focus svg,
+    h6 .anchor:focus svg {
+      visibility: visible;
+    }
+  </style><script>
+    document.addEventListener("DOMContentLoaded", function(event) {
+      var hash = window.decodeURI(location.hash.replace('#', ''))
+      if (hash !== '') {
+        var element = document.getElementById(hash)
+        if (element) {
+          var scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop
+          var clientTop = document.documentElement.clientTop || document.body.clientTop || 0
+          var offset = element.getBoundingClientRect().top + scrollTop - clientTop
+          // Wait for the browser to finish rendering before scrolling.
+          setTimeout((function() {
+            window.scrollTo(0, offset - 0)
+          }), 0)
+        }
+      }
+    })
+  </script><link rel="preconnect" href="https://www.googletagmanager.com"/><link rel="dns-prefetch" href="https://www.googletagmanager.com"/><script async="" src="https://www.googletagmanager.com/gtag/js?id="></script><script>
+      
+      
+      if(true) {
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){window.dataLayer && window.dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', '', {"send_page_view":false});
+      }
+      </script><link rel="sitemap" type="application/xml" href="/sitemap/sitemap-index.xml"/><link rel="icon" href="/favicon-32x32.png?v=b6d0efa0f45d160a4b29bdd9619ce94d" type="image/png"/><link rel="manifest" href="/manifest.webmanifest" crossorigin="anonymous"/><link rel="apple-touch-icon" sizes="48x48" href="/icons/icon-48x48.png?v=b6d0efa0f45d160a4b29bdd9619ce94d"/><link rel="apple-touch-icon" sizes="72x72" href="/icons/icon-72x72.png?v=b6d0efa0f45d160a4b29bdd9619ce94d"/><link rel="apple-touch-icon" sizes="96x96" href="/icons/icon-96x96.png?v=b6d0efa0f45d160a4b29bdd9619ce94d"/><link rel="apple-touch-icon" sizes="144x144" href="/icons/icon-144x144.png?v=b6d0efa0f45d160a4b29bdd9619ce94d"/><link rel="apple-touch-icon" sizes="192x192" href="/icons/icon-192x192.png?v=b6d0efa0f45d160a4b29bdd9619ce94d"/><link rel="apple-touch-icon" sizes="256x256" href="/icons/icon-256x256.png?v=b6d0efa0f45d160a4b29bdd9619ce94d"/><link rel="apple-touch-icon" sizes="384x384" href="/icons/icon-384x384.png?v=b6d0efa0f45d160a4b29bdd9619ce94d"/><link rel="apple-touch-icon" sizes="512x512" href="/icons/icon-512x512.png?v=b6d0efa0f45d160a4b29bdd9619ce94d"/><style>.gatsby-image-wrapper{position:relative;overflow:hidden}.gatsby-image-wrapper picture.object-fit-polyfill{position:static!important}.gatsby-image-wrapper img{bottom:0;height:100%;left:0;margin:0;max-width:none;padding:0;position:absolute;right:0;top:0;width:100%;object-fit:cover}.gatsby-image-wrapper [data-main-image]{opacity:0;transform:translateZ(0);transition:opacity .25s linear;will-change:opacity}.gatsby-image-wrapper-constrained{display:inline-block;vertical-align:top}</style><noscript><style>.gatsby-image-wrapper noscript [data-main-image]{opacity:1!important}.gatsby-image-wrapper [data-placeholder-image]{opacity:0!important}</style></noscript><script type="module">const e="undefined"!=typeof HTMLImageElement&&"loading"in HTMLImageElement.prototype;e&&document.body.addEventListener("load",(function(e){const t=e.target;if(void 0===t.dataset.mainImage)return;if(void 0===t.dataset.gatsbyImageSsr)return;let a=null,n=t;for(;null===a&&n;)void 0!==n.parentNode.dataset.gatsbyImageWrapper&&(a=n.parentNode),n=n.parentNode;const o=a.querySelector("[data-placeholder-image]"),r=new Image;r.src=t.currentSrc,r.decode().catch((()=>{})).then((()=>{t.style.opacity=1,o&&(o.style.opacity=0,o.style.transition="opacity 500ms linear")}))}),!0);</script></head><body><script>
+          void function() {
+            var cachedMode;
+
+            try {
+              var preferredTheme = JSON.parse(localStorage.getItem('diesel:theme-atom'));
+
+              if (preferredTheme && preferredTheme.mode) {
+                cachedMode = preferredTheme.mode;
+              }
+            } catch (err) { }
+
+            function setTheme(newTheme) {
+              document.documentElement.className = newTheme;
+            }
+
+            var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+            setTheme(cachedMode || (darkQuery.matches ? 'dark' : 'light'));
+          }()
+        </script><div id="___gatsby"><div style="outline:none" tabindex="-1" id="gatsby-focus-wrapper"><div class="Layout-module--layout--2c933"><div class="Post-module--post--3a994"><div class="Post-module--buttons--2972d"><a class="Button-module--button--b1113 Post-module--buttonArticles--d793a" href="/">All Articles</a></div><div class="Post-module--content--3c6e5"><div class="Content-module--content--80d58"><h1 class="Content-module--title--09504">/_next/data 의 호스트를 바꾸고 싶어요</h1><div class="Content-module--body--726c2"><h2 id="시작하기-전에" style="position:relative;"><a href="#%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0-%EC%A0%84%EC%97%90" aria-label="시작하기 전에 permalink" class="anchor before"><svg aria-hidden="true" focusable="false" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>시작하기 전에</h2>
+<p>미리 읽으면 이해가 더 쉬울 것..</p>
+<p><a href="/posts/next-js-static-exports-with-i18n">Next.js를 이용한 정적 페이지 배포에 국제화 더하기</a></p>
+<h2 id="문제-상황" style="position:relative;"><a href="#%EB%AC%B8%EC%A0%9C-%EC%83%81%ED%99%A9" aria-label="문제 상황 permalink" class="anchor before"><svg aria-hidden="true" focusable="false" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>문제 상황</h2>
+<h3 id="getstaticprops-ssg--nextlink-router" style="position:relative;"><a href="#getstaticprops-ssg--nextlink-router" aria-label="getstaticprops ssg  nextlink router permalink" class="anchor before"><svg aria-hidden="true" focusable="false" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>getStaticProps (SSG) + Next/Link (Router)</h3>
+<p>정적 페이지에서는 getStaticProps를 사용하고 있다.
+국제화에서 사용할 json 파일을 가져오는 역할을 getStaticProps가 하기 때문이다.</p>
+<div class="gatsby-highlight" data-language="tsx"><pre class="language-tsx"><code class="language-tsx"><span class="token keyword">const</span> getStaticProps <span class="token operator">=</span> <span class="token function">makeStaticProps</span><span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token string">"signup"</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">export</span> <span class="token punctuation">{</span> getStaticProps <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">function</span> <span class="token function">SignUpPage</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> <span class="token punctuation">{</span> t <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token function">useTranslation</span><span class="token punctuation">(</span><span class="token string">"signup"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token comment">// ...</span>
+<span class="token punctuation">}</span></code></pre></div>
+<p>이 Props를 페이지마다 추가하게 되면, 다음과 같이 빌드 시 JSON 이 같이 떨어진다.</p>
+<p><span
+      class="gatsby-resp-image-wrapper"
+      style="position: relative; display: block; margin-left: auto; margin-right: auto; max-width: 590px; "
+    >
+      <a
+    class="gatsby-resp-image-link"
+    href="/static/75cdd59609c69c704288a8942c748200/fcda8/build-output-json.png"
+    style="display: block"
+    target="_blank"
+    rel="noopener"
+  >
+    <span
+    class="gatsby-resp-image-background-image"
+    style="padding-bottom: 27.916666666666668%; position: relative; bottom: 0; left: 0; background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAGCAYAAADDl76dAAAACXBIWXMAAAsTAAALEwEAmpwYAAABVklEQVQY0zWPa1OqYBRG+f8/qU5lDWooCAIHedO8xXWO2ICA8EKtRub0YX3YtzXPVmzbZj6fs9/vSZKEsiyp65qqvlBWF6SUtG070HUd79stjvuXS1HQA7ljc3r4w/XzE9n3KL7vo+s6juMMWJaF67qIjccp+zcIf6Vd3xMLQWAukE2D7Hqu54wqjmjrethThBAYuo5lmoibfD7ndTplpmksDIM3ISjynLZp6KTksNviex51VSFvyTs5JPv9QgmSFO9tjesLVpt3VusN6/2eNMs45TlZXiC/oQO+gPR8ZvcRUFyvQ93/5zaXX98oB10jdS0y3+Wgv3I0NBLHGojtBaeVQ+KYREuDwNRJ3SWhZQw3kb0gci1Cx+KyW9PEAUqoPlLaOmd9wnF0x8fzPen0mfDlgePonmQ8IpmMhl48fuI0U4nUR5LxE+FkRDBTCTSVeDam8Jb8AIJAtbKSa/n2AAAAAElFTkSuQmCC'); background-size: cover; display: block;"
+  ></span>
+  <picture>
+          <source
+              srcset="/static/75cdd59609c69c704288a8942c748200/8ac56/build-output-json.webp 240w,
+/static/75cdd59609c69c704288a8942c748200/d3be9/build-output-json.webp 480w,
+/static/75cdd59609c69c704288a8942c748200/5ca24/build-output-json.webp 590w"
+              sizes="(max-width: 590px) 100vw, 590px"
+              type="image/webp"
+            />
+          <source
+            srcset="/static/75cdd59609c69c704288a8942c748200/8ff5a/build-output-json.png 240w,
+/static/75cdd59609c69c704288a8942c748200/e85cb/build-output-json.png 480w,
+/static/75cdd59609c69c704288a8942c748200/fcda8/build-output-json.png 590w"
+            sizes="(max-width: 590px) 100vw, 590px"
+            type="image/png"
+          />
+          <img
+            class="gatsby-resp-image-image"
+            src="/static/75cdd59609c69c704288a8942c748200/fcda8/build-output-json.png"
+            alt="빌드 결과, SSG 페이지마다 JSON이 함께 생성된다"
+            title="빌드 결과, SSG 페이지마다 JSON이 함께 생성된다"
+            loading="lazy"
+            decoding="async"
+            style="width:100%;height:100%;margin:0;vertical-align:middle;position:absolute;top:0;left:0;"
+          />
+        </picture>
+  </a>
+    </span></p>
+<p>이 JSON 은 언제 어떻게 쓰이는고 하니, 바로 Next.js의 router 기능을 사용할 때 유용하다.</p>
+<h4 id="적용-예시" style="position:relative;"><a href="#%EC%A0%81%EC%9A%A9-%EC%98%88%EC%8B%9C" aria-label="적용 예시 permalink" class="anchor before"><svg aria-hidden="true" focusable="false" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>적용 예시</h4>
+<p><span
+      class="gatsby-resp-image-wrapper"
+      style="position: relative; display: block; margin-left: auto; margin-right: auto; max-width: 251px; "
+    >
+      <a
+    class="gatsby-resp-image-link"
+    href="/static/f030678f9c56d158090af2467a0baca9/26abe/tab-notification.png"
+    style="display: block"
+    target="_blank"
+    rel="noopener"
+  >
+    <span
+    class="gatsby-resp-image-background-image"
+    style="padding-bottom: 32.49999999999999%; position: relative; bottom: 0; left: 0; background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAHCAYAAAAIy204AAAACXBIWXMAAAsTAAALEwEAmpwYAAABOElEQVQoz3WR207CQBRF+X9e5IWfQOCFxPBoxIgi4RIDooAKoYRCKVB6nelZpi0a1LiTlX0mM7NzzkxOREhI9FX/gEzyD997p4wcZ4v/JIMuPDagdw+du4xuM13LwzU4+9NBIXfeoeM4Ka7rpiitkTCAmzraWhOYS9TGJLYtgpVBdDxAu4FMnrMu4zgLTOR5Hvl8nmKxSK1Wo1C4oFKtQhRCr8l8YXBZqXBze8tgOOSyXKb3MoaPV+Lp6FfgaWJrY2EsFuxsm/lsxmplQuCnI/rAandg63rYfoC523NMLn2MkekoC0gCE19HDkN3yTSyeFNbJuGGd2Wn9cgxcOolpNOEpzb0W0i/lXo86KKuSuj3VxSgIpUFKtH4cYSvIzwdZq4SD/FFo/dbxJgRL+d/ENNAkreW7HM/AZYgEhjxIGqZAAAAAElFTkSuQmCC'); background-size: cover; display: block;"
+  ></span>
+  <picture>
+          <source
+              srcset="/static/f030678f9c56d158090af2467a0baca9/8ac56/tab-notification.webp 240w,
+/static/f030678f9c56d158090af2467a0baca9/ceeba/tab-notification.webp 251w"
+              sizes="(max-width: 251px) 100vw, 251px"
+              type="image/webp"
+            />
+          <source
+            srcset="/static/f030678f9c56d158090af2467a0baca9/8ff5a/tab-notification.png 240w,
+/static/f030678f9c56d158090af2467a0baca9/26abe/tab-notification.png 251w"
+            sizes="(max-width: 251px) 100vw, 251px"
+            type="image/png"
+          />
+          <img
+            class="gatsby-resp-image-image"
+            src="/static/f030678f9c56d158090af2467a0baca9/26abe/tab-notification.png"
+            alt="계정 정보 / 알림 설정 탭"
+            title="계정 정보 / 알림 설정 탭"
+            loading="lazy"
+            decoding="async"
+            style="width:100%;height:100%;margin:0;vertical-align:middle;position:absolute;top:0;left:0;"
+          />
+        </picture>
+  </a>
+    </span></p>
+<p>예를 들어, 위 화면의 [알림 설정] 버튼이 <code class="language-text">next/Link</code> 또는 <code class="language-text">a</code> 태그라고 가정해보자.</p>
+<ul>
+<li><code class="language-text">next/Link</code> 일 때,
+<ul>
+<li>처음 클릭 시: 깜빡 + 전체 로드 (chunks/pages js 로드)</li>
+<li>두번째 클릭 시: 부드럽게 화면 이동 (json 로드)</li>
+</ul>
+</li>
+<li><code class="language-text">a</code> 태그 일 때,
+<ul>
+<li>처음 클릭 시: 깜빡 + 전체 로드 (chunks/pages js 로드)</li>
+<li>두번째 클릭 시: 깜빡 + 전체 로드 (chunks/pages js 로드)</li>
+</ul>
+</li>
+</ul>
+<p>즉, json은 <code class="language-text">부드러운 화면 전환</code>에서 사용된다고 볼 수 있다.</p>
+<p><code class="language-text">next/Link</code>는 default 값으로 <code class="language-text">prefetch=true</code> 가 달려있다.
+이 기능이 활성화 되어있으면 해당 앵커를 가진 페이지에서는 미리 json을 부르고, 부드럽게 전환되도록 유도한다.</p>
+<h3 id="경로-이슈" style="position:relative;"><a href="#%EA%B2%BD%EB%A1%9C-%EC%9D%B4%EC%8A%88" aria-label="경로 이슈 permalink" class="anchor before"><svg aria-hidden="true" focusable="false" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>경로 이슈</h3>
+<p>그래서 MPA와 같은 분리된 html에서도 부드러운 화면 전환을 유지하기 위해 <code class="language-text">next/Link</code> 를 사용했으나,
+빌드된 페이지에서는 <code class="language-text">304</code> 가 떨어졌다.</p>
+<p><span
+      class="gatsby-resp-image-wrapper"
+      style="position: relative; display: block; margin-left: auto; margin-right: auto; max-width: 384px; "
+    >
+      <a
+    class="gatsby-resp-image-link"
+    href="/static/b637cf154b61872dadf12593c58a22b3/804b2/status-304.png"
+    style="display: block"
+    target="_blank"
+    rel="noopener"
+  >
+    <span
+    class="gatsby-resp-image-background-image"
+    style="padding-bottom: 5%; position: relative; bottom: 0; left: 0; background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAABCAYAAADeko4lAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAQklEQVQI1zWHQQqAMAwE/f+jvHoVPBQDTRO95gvNSIQOLLOzqSo1d2eMQWZSLC+qZ87/7/3gvC9efzAzRITWGhHBB/uJSzNhhU4+AAAAAElFTkSuQmCC'); background-size: cover; display: block;"
+  ></span>
+  <picture>
+          <source
+              srcset="/static/b637cf154b61872dadf12593c58a22b3/8ac56/status-304.webp 240w,
+/static/b637cf154b61872dadf12593c58a22b3/e6f2f/status-304.webp 384w"
+              sizes="(max-width: 384px) 100vw, 384px"
+              type="image/webp"
+            />
+          <source
+            srcset="/static/b637cf154b61872dadf12593c58a22b3/8ff5a/status-304.png 240w,
+/static/b637cf154b61872dadf12593c58a22b3/804b2/status-304.png 384w"
+            sizes="(max-width: 384px) 100vw, 384px"
+            type="image/png"
+          />
+          <img
+            class="gatsby-resp-image-image"
+            src="/static/b637cf154b61872dadf12593c58a22b3/804b2/status-304.png"
+            alt="Status Code: 304 Not Modified"
+            title="Status Code: 304 Not Modified"
+            loading="lazy"
+            decoding="async"
+            style="width:100%;height:100%;margin:0;vertical-align:middle;position:absolute;top:0;left:0;"
+          />
+        </picture>
+  </a>
+    </span></p>
+<p>이유는 간단하다.
+요청 URL인 <code class="language-text">http://www.sample.com/_next/data/{해시}/*.json</code> 은 존재하지 않는 파일이기 때문이다.</p>
+<p>삽 들고, 경로를 맞추기 위한 여정을 떠날 차례다.</p>
+<h2 id="s3-파일-위치" style="position:relative;"><a href="#s3-%ED%8C%8C%EC%9D%BC-%EC%9C%84%EC%B9%98" aria-label="s3 파일 위치 permalink" class="anchor before"><svg aria-hidden="true" focusable="false" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>S3 파일 위치</h2>
+<p>현재 Next.js 로 뽑아낸 정적 페이지는 아래와 같은 S3 경로에 저장되고 있다.</p>
+<div class="gatsby-highlight" data-language="text"><pre class="language-text"><code class="language-text">s3://{버킷}/{서비스}/auth/_next/data/{해시}/*.json</code></pre></div>
+<h2 id="_nextdata-앞에-prefix-추가" style="position:relative;"><a href="#_nextdata-%EC%95%9E%EC%97%90-prefix-%EC%B6%94%EA%B0%80" aria-label="_nextdata 앞에 prefix 추가 permalink" class="anchor before"><svg aria-hidden="true" focusable="false" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>/_next/data* 앞에 prefix 추가</h2>
+<h3 id="경로-prefix-추가" style="position:relative;"><a href="#%EA%B2%BD%EB%A1%9C-prefix-%EC%B6%94%EA%B0%80" aria-label="경로 prefix 추가 permalink" class="anchor before"><svg aria-hidden="true" focusable="false" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>경로 prefix 추가</h3>
+<p>우선은 S3 경로와 유사하게 <code class="language-text">auth</code> 라는 prefix를 붙여주기로 한다.</p>
+<ul>
+<li>as-is: <code class="language-text">https://www.sample.com/_next/data*</code></li>
+<li>to-be: <code class="language-text">https://www.sample.com/auth/_next/data*</code></li>
+</ul>
+<p><code class="language-text">/_next/data</code> 경로 앞에 무조건 붙여주는 걸로 웹팩 설정 추가</p>
+<div class="gatsby-highlight" data-language="javascript"><pre class="language-javascript"><code class="language-javascript"><span class="token keyword">const</span> nextConfig <span class="token operator">=</span> <span class="token punctuation">{</span>
+  <span class="token literal-property property">output</span><span class="token operator">:</span> <span class="token string">"export"</span><span class="token punctuation">,</span>
+  <span class="token function-variable function">webpack</span><span class="token operator">:</span> <span class="token punctuation">(</span><span class="token parameter">config<span class="token punctuation">,</span> <span class="token punctuation">{</span> isServer <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>isLocal<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      <span class="token comment">// SSG 처리를 위한 _next/data/*.json 경로 대체</span>
+      config<span class="token punctuation">.</span>module<span class="token punctuation">.</span>rules<span class="token punctuation">.</span><span class="token function">push</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+        <span class="token literal-property property">test</span><span class="token operator">:</span> <span class="token regex"><span class="token regex-delimiter">/</span><span class="token regex-source language-regex">.*.js$</span><span class="token regex-delimiter">/</span></span><span class="token punctuation">,</span>
+        <span class="token literal-property property">loader</span><span class="token operator">:</span> <span class="token string">"string-replace-loader"</span><span class="token punctuation">,</span>
+        <span class="token literal-property property">options</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+          <span class="token literal-property property">search</span><span class="token operator">:</span> <span class="token string">"/_next/data"</span><span class="token punctuation">,</span>
+          <span class="token literal-property property">replace</span><span class="token operator">:</span> <span class="token string">"/auth/_next/data"</span><span class="token punctuation">,</span>
+        <span class="token punctuation">}</span><span class="token punctuation">,</span>
+      <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token comment">// …</span></code></pre></div>
+<h3 id="호스트-이슈" style="position:relative;"><a href="#%ED%98%B8%EC%8A%A4%ED%8A%B8-%EC%9D%B4%EC%8A%88" aria-label="호스트 이슈 permalink" class="anchor before"><svg aria-hidden="true" focusable="false" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>호스트 이슈</h3>
+<p>호스트도 다음과 같이 수정해야했는데,</p>
+<ul>
+<li>as-is: <code class="language-text">https://www.sample.com/auth/_next/data*</code></li>
+<li>to-be: <code class="language-text">https://cdn.sample.com/auth/_next/data*</code></li>
+</ul>
+<p>수정이 되지 않았다.</p>
+<p><span
+      class="gatsby-resp-image-wrapper"
+      style="position: relative; display: block; margin-left: auto; margin-right: auto; max-width: 663px; "
+    >
+      <a
+    class="gatsby-resp-image-link"
+    href="/static/0dd0090253598ff8cb31915e1fa6a34a/0786c/nextjs-docs-assetprefix.png"
+    style="display: block"
+    target="_blank"
+    rel="noopener"
+  >
+    <span
+    class="gatsby-resp-image-background-image"
+    style="padding-bottom: 37.916666666666664%; position: relative; bottom: 0; left: 0; background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAICAYAAAD5nd/tAAAACXBIWXMAAAsTAAALEwEAmpwYAAABH0lEQVQoz41R2W6EMAzM/39id1tYliMXkHDDSkw1lkKrtg+1NBrHSeyxrZq6gncObduiqipYa9H3PWKM8N5fYFxrLXg+n+i6DsYYiR/HAdp5nlBx2tGHiGGIkoQIIciH72eC/jiO4g/DcBXe9x3JVFgA63uE0F9KqLSuazjnREXTNBInE7wvy1KU8h2Lr+sqSlXrHYqiwOPxkAcpWUrIIkxKppqua2U8ZCpMQviP94pBfqSCNBMy46/XS3Ce+GXnD75anqZJBs0kqUVWq6oaeZ4jzzIUOuKjmZHpGe/1iFzPKOyGt3JEYWas64JlWbBtGxTbvd1uyLIM9/td2qdKziVx23pYY4SN1nDOyhIbjsV+CeGyVNpW2h79868e/2mf1DFgKCv+J20AAAAASUVORK5CYII='); background-size: cover; display: block;"
+  ></span>
+  <picture>
+          <source
+              srcset="/static/0dd0090253598ff8cb31915e1fa6a34a/8ac56/nextjs-docs-assetprefix.webp 240w,
+/static/0dd0090253598ff8cb31915e1fa6a34a/d3be9/nextjs-docs-assetprefix.webp 480w,
+/static/0dd0090253598ff8cb31915e1fa6a34a/c294c/nextjs-docs-assetprefix.webp 663w"
+              sizes="(max-width: 663px) 100vw, 663px"
+              type="image/webp"
+            />
+          <source
+            srcset="/static/0dd0090253598ff8cb31915e1fa6a34a/8ff5a/nextjs-docs-assetprefix.png 240w,
+/static/0dd0090253598ff8cb31915e1fa6a34a/e85cb/nextjs-docs-assetprefix.png 480w,
+/static/0dd0090253598ff8cb31915e1fa6a34a/0786c/nextjs-docs-assetprefix.png 663w"
+            sizes="(max-width: 663px) 100vw, 663px"
+            type="image/png"
+          />
+          <img
+            class="gatsby-resp-image-image"
+            src="/static/0dd0090253598ff8cb31915e1fa6a34a/0786c/nextjs-docs-assetprefix.png"
+            alt="Next.js 공식 문서 발췌"
+            title="Next.js 공식 문서 발췌"
+            loading="lazy"
+            decoding="async"
+            style="width:100%;height:100%;margin:0;vertical-align:middle;position:absolute;top:0;left:0;"
+          />
+        </picture>
+  </a>
+    </span></p>
+<p>공식 문서 발췌. <code class="language-text">/_next/data</code>는 기본 도메인만 사용한다는 의미.</p>
+<h2 id="해결-방안" style="position:relative;"><a href="#%ED%95%B4%EA%B2%B0-%EB%B0%A9%EC%95%88" aria-label="해결 방안 permalink" class="anchor before"><svg aria-hidden="true" focusable="false" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>해결 방안</h2>
+<ol>
+<li><del>미채택</del> 클라이언트에서 강제로 cdn host로 수정한다
+<ol>
+<li>빌드된 js 파일이 추상화 되어있어 불가능</li>
+</ol>
+</li>
+<li><del>미채택</del> 특정 S3 버킷 퍼블릭 도메인을 수정한다
+<ol>
+<li>유지 보수, 충돌 우려</li>
+</ol>
+</li>
+<li><strong>채택</strong> CloudFront behavior를 이용하여 특정 주소만 S3로 서빙한다
+<ol>
+<li><strong>채택</strong> <code class="language-text">_next/data/{해시}/*.json</code> 으로 모든 패키지 상관없이 추가
+<ul>
+<li>장점: 한 폴더(<code class="language-text">_next/data</code>)에서만 관리 가능 / Jenkinsfile만 수정</li>
+<li>단점: 어느 패키지의 폴더인지 해시만 보고서는 확인이 어려움 → S3 “메타데이터”로 해결</li>
+</ul>
+</li>
+<li><del>미채택</del> <code class="language-text">_router/{패키지명}/_next/data*</code> 로 패키지별 구분
+<ul>
+<li>장점: 한 폴더(<code class="language-text">_router</code>)에서 관리 + 패키지별 관리</li>
+<li>단점: Jenkinsfile 수정 + webpack plugin을 이용해 prefix 붙여줘야함</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+<h2 id="결론" style="position:relative;"><a href="#%EA%B2%B0%EB%A1%A0" aria-label="결론 permalink" class="anchor before"><svg aria-hidden="true" focusable="false" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a>결론</h2>
+<p><strong>SSG의 JSON은 호스트를 못 바꾼다. 기본 도메인을 사용해야한다.</strong></p>
+<p>프론트에서는 Jenkinsfile의 <strong>빌드된</strong> <code class="language-text">_next/data</code> <strong>폴더만</strong> <code class="language-text">최상위 루트의 _next/data</code><strong>로 복사</strong>하는
+코드를 추가하는 걸로 마무리</p></div></div></div><div class="Post-module--footer--f8705"><div class="Meta-module--meta--dae0a"><p class="Meta-module--date--4d30d">Published<!-- --> <!-- -->Jul 23, 2024</p></div><div class="Tags-module--tags--18589"><ul class="Tags-module--list--82ae6"><li class="Tags-module--item--52015"><a class="Button-module--button--b1113" href="/tag/next-js/">Next.js</a></li><li class="Tags-module--item--52015"><a class="Button-module--button--b1113" href="/tag/ssg/">SSG</a></li><li class="Tags-module--item--52015"><a class="Button-module--button--b1113" href="/tag/cloud-front/">CloudFront</a></li><li class="Tags-module--item--52015"><a class="Button-module--button--b1113" href="/tag/s-3/">S3</a></li></ul></div><div class="Author-module--author--1c58d"><p class="Author-module--bio--08950">고슈입니다. 반갑습니다 😄<a class="Author-module--twitter--90647" href="https://www.twitter.com/go__swimming" rel="noopener noreferrer" target="_blank"><strong>GOHSUE</strong> on Twitter</a></p></div></div><div class="Post-module--comments--d3b99"></div></div></div></div><div id="gatsby-announcer" style="position:absolute;top:0;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border:0" aria-live="assertive" aria-atomic="true"></div></div><script id="gatsby-script-loader">/*<![CDATA[*/window.pagePath="/posts/next-data-host";window.___webpackCompilationHash="1be543ccaaf35cc3f0d0";/*]]>*/</script><script id="gatsby-chunk-mapping">/*<![CDATA[*/window.___chunkMapping={"polyfill":["/polyfill-ca541850de12ba9b8a95.js"],"app":["/app-a3f4f4c3670359108f37.js"],"component---cache-caches-gatsby-plugin-offline-app-shell-js":["/component---cache-caches-gatsby-plugin-offline-app-shell-js-cb8e7bdc9132427c1df2.js"],"component---src-templates-categories-template-categories-template-tsx":["/component---src-templates-categories-template-categories-template-tsx-ea46cd2aa03631eac8fc.js"],"component---src-templates-category-template-category-template-tsx":["/component---src-templates-category-template-category-template-tsx-cc09ac34a7099f6a7eab.js"],"component---src-templates-index-template-index-template-tsx":["/component---src-templates-index-template-index-template-tsx-e49f55704b3fb0f98e4e.js"],"component---src-templates-not-found-template-not-found-template-tsx":["/component---src-templates-not-found-template-not-found-template-tsx-408c1037b037352f306e.js"],"component---src-templates-page-template-page-template-tsx":["/component---src-templates-page-template-page-template-tsx-9faac475d371fb61ba74.js"],"component---src-templates-post-template-post-template-tsx":["/component---src-templates-post-template-post-template-tsx-7aa08f6d425242ccbf83.js"],"component---src-templates-tag-template-tag-template-tsx":["/component---src-templates-tag-template-tag-template-tsx-ba3c8281b4b30c5fb1b0.js"],"component---src-templates-tags-template-tags-template-tsx":["/component---src-templates-tags-template-tags-template-tsx-0edda601523062e2c3a4.js"]};/*]]>*/</script><script src="/polyfill-ca541850de12ba9b8a95.js" nomodule=""></script><script src="/app-a3f4f4c3670359108f37.js" async=""></script><script src="/framework-fec0957b30559ff3b685.js" async=""></script><script src="/webpack-runtime-464e2f55850e5e440183.js" async=""></script></body></html>
