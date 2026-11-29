@@ -45,6 +45,17 @@ const Feed: React.FC<Props> = ({ edges }: Props) => (
         <p className={styles.description}>
           {edge.node.frontmatter.description}
         </p>
+        {edge.node.fields.tagSlugs?.length ? (
+          <ul className={styles.tags}>
+            {edge.node.fields.tagSlugs.map((slug, i) => (
+              <li className={styles.tag} key={slug}>
+                <Link to={slug} className={styles.tagLink}>
+                  {edge.node.frontmatter.tags?.[i]}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : null}
         <Link
           className={styles.more}
           to={edge.node.frontmatter?.slug || edge.node.fields.slug}

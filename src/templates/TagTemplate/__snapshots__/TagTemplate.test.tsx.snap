@@ -176,6 +176,22 @@ exports[`TagTemplate renders correctly 1`] = `
             <p>
               An Essay on Typography by Eric Gill takes the reader back to the year 1930. The year when a conflict between two worlds came to its term. The machines of the industrial world finally took over the handicrafts.
             </p>
+            <ul>
+              <li>
+                <a
+                  href="/tag/typography"
+                >
+                  Typography
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/tag/design"
+                >
+                  Design
+                </a>
+              </li>
+            </ul>
             <a
               href="/posts/perfecting-the-art-of-perfection"
             >

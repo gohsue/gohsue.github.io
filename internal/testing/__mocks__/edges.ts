@@ -5,8 +5,10 @@ export default [
       fields: {
         slug: "/posts/perfecting-the-art-of-perfection",
         categorySlug: "/typography",
+        tagSlugs: ["/tag/typography", "/tag/design"],
       },
       frontmatter: {
+        tags: ["Typography", "Design"],
         date: "2016-09-01",
         description:
           "An Essay on Typography by Eric Gill takes the reader back to the year 1930. The year when a conflict between two worlds came to its term. The machines of the industrial world finally took over the handicrafts.",

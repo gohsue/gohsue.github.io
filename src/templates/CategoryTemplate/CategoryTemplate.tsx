@@ -59,8 +59,10 @@ export const query = graphql`
           fields {
             slug
             categorySlug
+            tagSlugs
           }
           frontmatter {
+            tags
             description
             category
             title

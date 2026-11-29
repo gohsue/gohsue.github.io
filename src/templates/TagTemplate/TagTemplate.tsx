@@ -64,8 +64,10 @@ export const query = graphql`
           fields {
             slug
             categorySlug
+            tagSlugs
           }
           frontmatter {
+            tags
             title
             date
             category
