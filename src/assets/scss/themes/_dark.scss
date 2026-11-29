@@ -1,9 +1,8 @@
 @use "sass:color";
 @import "../variables";
 
-:root.dark,
-.dark *:after,
-.dark *:before {
+// 다크 변수를 두 군데서 쓴다. 중복을 막으려고 믹스인으로 뺀다.
+@mixin dark-tokens {
   --color-white: #{$color-white};
   --color-primary: #{$color-blue};
   --color-secondary: #{$color-orange};
@@ -22,4 +21,24 @@
   --color-table-header-background: #{$color-table-header-bg-dark};
   --color-theme-switcher: #{$color-white-cloud};
   --color-theme-switcher-hover: #{$color-blue};
+}
+
+// OS 가 다크일 때는 JS 없이 첫 페인트부터 다크로 칠한다.
+// 이게 없으면 `:root` 의 라이트 값으로 한 번 칠한 뒤
+// body 앞 인라인 스크립트가 `.dark` 를 붙이는 순간 다시 칠해져 흰 화면이 번쩍인다.
+// 스크립트는 항상 `light` 또는 `dark` 중 하나를 명시적으로 붙이므로,
+// `:not(.light)` 가드를 두면 라이트를 직접 고른 사람은 그대로 라이트로 남는다.
+@media (prefers-color-scheme: dark) {
+  :root:not(.light),
+  :root:not(.light) *:after,
+  :root:not(.light) *:before {
+    @include dark-tokens;
+  }
+}
+
+// 명시적 선택은 OS 설정을 이긴다.
+:root.dark,
+.dark *:after,
+.dark *:before {
+  @include dark-tokens;
 }
